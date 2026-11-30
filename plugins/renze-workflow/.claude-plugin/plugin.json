@@ -1,6 +1,6 @@
 {
   "name": "renze-workflow",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "My development workflow: strict red-green TDD with an approval pause after every iteration, workflow-driven vertical slices, and my architecture rules for responsibilities, layering, interfaces, invariants, and naming.",
   "author": {
     "name": "Matthew Renze",
