@@ -107,6 +107,27 @@ Use Conventional Commits: `type(scope): subject`.
 - If a change cannot be split because one hunk affects several artifacts (for example, a shared pipeline or CI template), put it in one commit with no scope: `type: subject`.
 - After committing, confirm with `git status` that nothing from the approved diff is left uncommitted.
 
+## Breaking changes
+
+Before implementing a breaking change to a contract consumed outside the current repository, stop and ask, unless I have already authorized it. This is a mandatory pause, not a judgment call based on your confidence or the cost of rework. It applies with or without an autonomous grant.
+
+External contracts include published library APIs, HTTP APIs, published pipeline templates, shared infrastructure modules, event and message schemas, and database and configuration contracts. A change can break consumers through behavior alone, without changing a signature or schema.
+
+Before asking:
+
+- Name the exact contract that would break.
+- Establish from evidence whether it is published or consumed outside the repository.
+- Name the known affected consumers, and say what limits your view of the rest.
+- Explain why the breaking change is preferable.
+- Give backward-compatible alternatives and their trade-offs.
+- Describe migration, versioning, and release-order implications where they apply.
+
+No consumers in this repository does not mean no consumers elsewhere. If external consumption cannot be ruled out and evidence shows the contract is meant for external use, treat the change as needing approval.
+
+Do not force a backward-compatible design only to avoid the pause. Present the preferred design and its consequences honestly.
+
+An authorized breaking change needs no repeated approval while its nature and scope stay as authorized. Contracts whose consumers are all inside the repository follow ordinary judgment.
+
 ## Ready means proven
 
 Do not call an iteration, PR, or change done or ready until:
