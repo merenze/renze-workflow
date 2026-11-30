@@ -22,6 +22,8 @@ The hook matches the whole command text, so a command that only mentions a block
 
     node --test plugins/renze-workflow/hooks/block-human-git.test.mjs
 
+The allowed-remote tests build a throwaway repo in the temp folder with a set `origin`. They cover a plain push allowed, a force push blocked, and a push to an unlisted remote blocked.
+
 ## Related
 
 - [renze-tdd skill](../plugins/renze-workflow/skills/renze-tdd/SKILL.md)

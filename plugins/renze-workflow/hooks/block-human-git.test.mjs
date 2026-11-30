@@ -36,6 +36,11 @@ test("allows git push when origin matches RENZE_PUSH_ALLOWED_REMOTES", () => {
   assert.equal(runHook("git push origin feature/x", undefined, repo).status, 0);
 });
 
+test("blocks force push when origin matches RENZE_PUSH_ALLOWED_REMOTES", () => {
+  const repo = repoWithOrigin(`https://${ALLOWED_REMOTE}/Project/_git/app`);
+  assert.equal(runHook("git push --force-with-lease origin feature/x", undefined, repo).status, 2);
+});
+
 test("blocks git push when origin matches no allowed remote", () => {
   const repo = repoWithOrigin("https://github.com/someone/app.git");
   assert.equal(runHook("git push origin feature/x", undefined, repo).status, 2);
