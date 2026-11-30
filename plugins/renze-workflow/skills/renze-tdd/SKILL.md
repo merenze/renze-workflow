@@ -60,12 +60,21 @@ Push only the branch you are working on, even when it is the default branch. Nev
 To bring another branch into the working branch, rebase; never merge. The usual case is resolving conflicts with the branch it will merge into, such as the default branch or a feature branch.
 
 1. `git fetch`, then `git rebase origin/<branch>`. To update from the working branch's own remote, use `git pull --rebase`, never a plain `git pull`, which merges.
-2. Resolve conflicts commit by commit. Keep each commit's scope intact.
+2. Resolve conflicts commit by commit. Keep each commit's scope intact. See Resolving conflicts.
 3. Re-run the tests before calling the result green.
 
 Never use an interactive rebase.
 
 A rebase rewrites commits. If it would rewrite any commit already pushed, publishing the result needs a force push, which is mine. Check beforehand with `git log --oneline origin/<branch>..origin/<working-branch>`. Any output is a pushed commit the rebase would rewrite: stop and ask before rebasing. A working branch with no remote has nothing pushed.
+
+### Resolving conflicts
+
+This applies to any rebase, merge, cherry-pick, or revert that stops on conflicts.
+
+- Resolve every conflict you can resolve with confidence: you understand what both sides intended and the result keeps both intents.
+- When a conflict leaves you uncertain or stuck, never abort. Leave it unresolved and stop. For each one, name the file and hunk, what each side intended, and what you are unsure of.
+- I resolve those conflicts. Continue (`GIT_EDITOR=true git rebase --continue`, or the equivalent) only when I tell you to.
+- Before continuing, confirm no conflict markers remain (`git diff --check`), then stage the resolved files.
 
 ### Revert commits
 

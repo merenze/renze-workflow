@@ -16,6 +16,8 @@ The hook does not decide when a plain push is right. The `renze-tdd` skill does,
 
 To bring in another branch, such as the merge target when resolving conflicts, the agent rebases instead of merging. If the rebase would rewrite pushed commits, it stops and asks first, because publishing the result needs a force push.
 
+On conflicts, the agent resolves the ones it is confident about. It never aborts: it describes each conflict it cannot resolve, leaves it for me, and continues only when I say so.
+
 The hook matches the whole command text, so a command that only mentions a blocked action (for example, in a heredoc) is blocked too.
 
 ## How to test it
