@@ -8,7 +8,7 @@ My personal Claude Code marketplace, holding my development workflow as skills.
 | `renze-architecture` | Architecture rules, the heavy-collaborator test, refactoring checklist, smell reporting |
 | `renze-working-agreement` | Evidence before claims, exact scope, look before asking, plans, writing |
 
-The agent commits approved iterations locally, one commit per artifact scope. A `PreToolUse` hook blocks `git push`, `git merge`, `gh pr merge`, and completing a PR with `az repos`. Two env vars allow a plain push, never a force push: `RENZE_PUSH_GRANTED_AGENTS` for listed subagent types, and `RENZE_PUSH_ALLOWED_REMOTES` for repos whose `origin` matches a listed fragment. See [Commit policy](docs/commit-policy.md).
+The agent commits approved iterations locally, one commit per artifact scope. A `PreToolUse` hook blocks force push, `git merge`, `gh pr merge`, and completing a PR with `az repos`. A plain push is allowed by the hook; `renze-tdd` decides when to push. See [Commit policy](docs/commit-policy.md).
 
 Test the hook with `node --test plugins/renze-workflow/hooks/block-human-git.test.mjs`.
 
@@ -19,7 +19,7 @@ Test the hook with `node --test plugins/renze-workflow/hooks/block-human-git.tes
 /plugin install renze-workflow@renze-workflow
 ```
 
-The hook needs Node.js on `PATH`. Without it, the hook fails and push and merge are not blocked.
+The hook needs Node.js on `PATH`. Without it, the hook fails and force push and merge are not blocked.
 
 To work on the plugin, add the local clone instead: `/plugin marketplace add <path-to-clone>`.
 
