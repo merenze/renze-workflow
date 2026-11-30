@@ -35,7 +35,25 @@ Never continue automatically. Do not begin the next test, slice, refactor, or fo
 
 - When I approve an iteration, commit its diff unless it is already committed. Do not commit before approval.
 - Only an explicit approval of this iteration counts. An answer to a different question (a plan choice, a PR split, "sure, 3") is not approval of the next slice; ask again.
-- Never push, merge, or complete a pull request. The exceptions are a push the hook grants (a listed agent, or a repo whose remote is in `RENZE_PUSH_ALLOWED_REMOTES`; see `docs/commit-policy.md`) made when an environment skill's push rule says to. The hook allowing a push is not a reason to push.
+- Never merge or complete a pull request.
+- Push only under the rules in Pushing.
+
+### Pushing
+
+A push can trigger pipelines, such as dev deployments. Running one for an intermediate state nobody will test wastes agents and other resources. So stack commits locally by default, and push only for one of these reasons:
+
+1. I ask for a push.
+2. A pipeline must deploy or publish an artifact for testing.
+3. A pull request is being opened.
+4. An open pull request needs the fixes: reviewers and build validation see only pushed commits. Push all review fixes at once, not one push per comment.
+5. A teammate needs the branch to review, pair, or take over.
+6. The work is done: every step of the agreed plan is implemented and committed. If your next move would be to ask me what is next, push first.
+
+Before each push, name the reason in one line. Then push the whole stack with a plain `git push`.
+
+Suggest, never push on your own: when the oldest unpushed commit on the working branch is 24 hours old or more, offer a push as an off-machine backup. Check at the approval pause with `git log HEAD --not --remotes --format=%cI | tail -1`.
+
+Push only the branch you are working on, even when it is the default branch. Never push anything that would deploy to production unless I ask for that push. Never force push; the hook blocks it.
 
 ### Revert commits
 

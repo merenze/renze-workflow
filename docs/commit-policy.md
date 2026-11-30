@@ -12,7 +12,7 @@ The rules live in the `renze-tdd` skill, section "Commits". In short:
 
 `plugins/renze-workflow/hooks/block-human-git.mjs` runs as a `PreToolUse` hook. It blocks force push (`-f`, `--force`, `--force-with-lease`, `+refspec`), `git merge`, `gh pr merge`, and completing a PR with `az repos`. It allows `git commit` and a plain `git push`.
 
-The hook does not decide when a plain push is right. The `renze-tdd` skill does.
+The hook does not decide when a plain push is right. The `renze-tdd` skill does, in its "Pushing" section: commits stack locally, and a push happens only when I ask, when a pipeline must deploy for testing, for a pull request or its review fixes, for a teammate handoff, or when the agreed plan is done. A push goes only to the working branch, and never deploys to production unless I ask.
 
 The hook matches the whole command text, so a command that only mentions a blocked action (for example, in a heredoc) is blocked too.
 
