@@ -14,6 +14,8 @@ The rules live in the `renze-tdd` skill, section "Commits". In short:
 
 The hook does not decide when a plain push is right. The `renze-tdd` skill does, in its "Pushing" section: commits stack locally, and a push happens only when I ask, when a pipeline must deploy for testing, for a pull request or its review fixes, for a teammate handoff, or when the agreed plan is done. A push goes only to the working branch, and never deploys to production unless I ask.
 
+To bring in another branch, such as the merge target when resolving conflicts, the agent rebases instead of merging. If the rebase would rewrite pushed commits, it stops and asks first, because publishing the result needs a force push.
+
 The hook matches the whole command text, so a command that only mentions a blocked action (for example, in a heredoc) is blocked too.
 
 ## How to test it

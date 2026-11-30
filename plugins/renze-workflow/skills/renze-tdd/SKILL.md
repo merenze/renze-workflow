@@ -55,6 +55,18 @@ Suggest, never push on your own: when the oldest unpushed commit on the working 
 
 Push only the branch you are working on, even when it is the default branch. Never push anything that would deploy to production unless I ask for that push. Never force push; the hook blocks it.
 
+### Incorporating another branch
+
+To bring another branch into the working branch, rebase; never merge. The usual case is resolving conflicts with the branch it will merge into, such as the default branch or a feature branch.
+
+1. `git fetch`, then `git rebase origin/<branch>`. To update from the working branch's own remote, use `git pull --rebase`, never a plain `git pull`, which merges.
+2. Resolve conflicts commit by commit. Keep each commit's scope intact.
+3. Re-run the tests before calling the result green.
+
+Never use an interactive rebase.
+
+A rebase rewrites commits. If it would rewrite any commit already pushed, publishing the result needs a force push, which is mine. Check beforehand with `git log --oneline origin/<branch>..origin/<working-branch>`. Any output is a pushed commit the rebase would rewrite: stop and ask before rebasing. A working branch with no remote has nothing pushed.
+
 ### Revert commits
 
 Never keep git's default revert header. Make it Conventional, with the scope of the reverted commit, and keep the default text after the prefix:

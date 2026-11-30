@@ -7,4 +7,5 @@
 - The agent now commits approved iterations itself, with Conventional Commit headers scoped to one artifact each. See [Commit policy](commit-policy.md).
 - The hook no longer blocks a plain `git push`. It blocks only force push, merge, `gh pr merge`, and completing a PR. `RENZE_PUSH_GRANTED_AGENTS` and `RENZE_PUSH_ALLOWED_REMOTES` are gone.
 - `renze-tdd` gains a "Pushing" section: stack commits locally and push only for a listed reason, such as a pipeline deploy for testing, a pull request, or finished work.
+- `renze-tdd` prefers a rebase over a merge to bring in another branch, and stops to ask before rewriting pushed commits.
 - Revert commits use a Conventional header, `revert(scope): Revert "<original header>"`, never git's default.
