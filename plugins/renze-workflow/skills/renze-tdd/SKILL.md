@@ -35,7 +35,7 @@ Never continue automatically. Do not begin the next test, slice, refactor, or fo
 
 - When I approve an iteration, commit its diff unless it is already committed. Do not commit before approval.
 - Only an explicit approval of this iteration counts. An answer to a different question (a plan choice, a PR split, "sure, 3") is not approval of the next slice; ask again.
-- Never push, merge, or complete a pull request. The only exception is an agent the hook grants push to (see `docs/commit-policy.md`).
+- Never push, merge, or complete a pull request. The exceptions are a push the hook grants (a listed agent, or a repo whose remote is in `RENZE_PUSH_ALLOWED_REMOTES`; see `docs/commit-policy.md`) made when an environment skill's push rule says to. The hook allowing a push is not a reason to push.
 
 ### Revert commits
 

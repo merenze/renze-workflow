@@ -8,7 +8,7 @@ My personal Claude Code marketplace, holding my development workflow as skills.
 | `renze-architecture` | Architecture rules, the heavy-collaborator test, refactoring checklist, smell reporting |
 | `renze-working-agreement` | Evidence before claims, exact scope, look before asking, plans, writing |
 
-The agent commits approved iterations locally, one commit per artifact scope. A `PreToolUse` hook blocks `git push`, `git merge`, `gh pr merge`, and completing a PR with `az repos`.
+The agent commits approved iterations locally, one commit per artifact scope. A `PreToolUse` hook blocks `git push`, `git merge`, `gh pr merge`, and completing a PR with `az repos`. Two env vars allow a plain push, never a force push: `RENZE_PUSH_GRANTED_AGENTS` for listed subagent types, and `RENZE_PUSH_ALLOWED_REMOTES` for repos whose `origin` matches a listed fragment. See [Commit policy](docs/commit-policy.md).
 
 Test the hook with `node --test plugins/renze-workflow/hooks/block-human-git.test.mjs`.
 
