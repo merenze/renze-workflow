@@ -2,7 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- `autonomous-development` skill: an explicit, scoped grant lets the agent commit verified TDD iterations without the per-iteration pause. It pauses at mandatory boundaries, or when my input is worth the interruption.
+- `renze-tdd` gains a "Breaking changes" section: stop and ask before breaking a contract consumed outside the repository, unless already authorized.
+
 ### Changed
+
+- `renze-tdd` steps 8–10 are now "the approval step"; an autonomous grant replaces it. The commit, subagent, pushing, and priority rules say so explicitly.
 
 - The agent now commits approved iterations itself, with Conventional Commit headers scoped to one artifact each. See [Commit policy](commit-policy.md).
 - The hook no longer blocks a plain `git push`. It blocks only force push, merge, `gh pr merge`, and completing a PR. `RENZE_PUSH_GRANTED_AGENTS` and `RENZE_PUSH_ALLOWED_REMOTES` are gone.
