@@ -1,6 +1,6 @@
 ---
 name: renze-tdd
-description: My strict red-green TDD loop with an approval pause after every iteration. WHEN: any code change -- implementing a feature or use-case step, fixing a bug, adding or changing tests, extending a component, choosing the next slice. Takes precedence over lean-build, surgical-patch, safe-refactor, and verify-and-stop.
+description: My strict red-green TDD loop with an approval pause after every iteration (or local commits under an explicit autonomous grant, see autonomous-development). WHEN: any code change -- implementing a feature or use-case step, fixing a bug, adding or changing tests, extending a component, choosing the next slice. Takes precedence over lean-build, surgical-patch, safe-refactor, and verify-and-stop.
 ---
 
 # Renze TDD
@@ -12,7 +12,7 @@ Follow this loop by default unless I explicitly say otherwise.
 - This loop replaces the caveman workflow skills (`lean-build`, `surgical-patch`, `safe-refactor`, `verify-and-stop`) for the same jobs. Use their checks only if they fit inside this loop.
 - The commit rules below replace `caveman-commit`.
 - The approval pause summary is required even when a terse voice (caveman) is active.
-- Subagents do not see this skill. Do not dispatch an iteration to a subagent unless the brief includes the approval pause.
+- Subagents do not see this skill. Do not dispatch an iteration to a subagent unless the brief includes the approval pause, or, under an autonomous grant, the brief `autonomous-development` requires.
 
 ## The iteration
 
@@ -27,14 +27,16 @@ Follow this loop by default unless I explicitly say otherwise.
 9. **Stop and wait for approval.**
 10. On approval, make the proposed commits, then start the next iteration.
 
+Steps 8–10 are the approval step. When I have granted autonomous work that covers this iteration, follow the approval step in `autonomous-development` instead. Everything else in this skill still applies.
+
 Never pause between red and green. Red, green, and refactor all complete before the pause.
 
-Never continue automatically. Do not begin the next test, slice, refactor, or follow-up until I approve.
+Never continue automatically. Do not begin the next test, slice, refactor, or follow-up until I approve, unless an autonomous grant covers the next iteration.
 
 ## Commits
 
-- When I approve an iteration, commit its diff unless it is already committed. Do not commit before approval.
-- Only an explicit approval of this iteration counts. An answer to a different question (a plan choice, a PR split, "sure, 3") is not approval of the next slice; ask again.
+- When I approve an iteration, or when an autonomous grant covers it, commit its diff unless it is already committed. Otherwise do not commit before approval.
+- Only an explicit approval of this iteration counts. An answer to a different question (a plan choice, a PR split, "sure, 3") is not approval of the next slice; ask again. A grant counts only when I explicitly authorize autonomous work (see `autonomous-development`).
 - Never merge or complete a pull request.
 - Push only under the rules in Pushing.
 
@@ -48,6 +50,8 @@ A push can trigger pipelines, such as dev deployments. Running one for an interm
 4. An open pull request needs the fixes: reviewers and build validation see only pushed commits. Push all review fixes at once, not one push per comment.
 5. A teammate needs the branch to review, pair, or take over.
 6. The work is done: every step of the agreed plan is implemented and committed. If your next move would be to ask me what is next, push first.
+
+These reasons apply unchanged under an autonomous grant. Finishing a grant is reason 6 only when it finishes the agreed plan. Reason 2 needs judgment: push when the pipeline result is worth its cost, not after every commit.
 
 Before each push, name the reason in one line. Then push the whole stack with a plain `git push`.
 
@@ -192,7 +196,7 @@ Unacceptable: a markdown link to a file, plain unfenced text, or inline backtick
 When goals conflict:
 
 1. Follow strict TDD.
-2. Stop after each successful iteration and wait for approval.
+2. Stop after each successful iteration and wait for approval, unless an autonomous grant covers the next one.
 3. Choose the next slice by the next logical workflow step.
 4. Backend before frontend.
 5. Keep changes minimal and scoped.
