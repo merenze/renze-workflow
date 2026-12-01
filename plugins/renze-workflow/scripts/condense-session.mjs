@@ -1,5 +1,6 @@
 // Prints a compact, line-per-event digest of a Claude Code session transcript (.jsonl).
 // Read-only: writes to stdout only. Each line keeps the record uuid for tracing back.
+import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { createInterface } from "node:readline";
 
@@ -17,8 +18,17 @@ function resultText(content) {
   return content.filter((part) => part.type === "text").map((part) => part.text).join("\n");
 }
 
+const SKILL_BASE = /^Base directory for this skill: .*[\\/]([^\\/\n]+)\n/;
+
+function textLine(text, role) {
+  const skill = text.match(SKILL_BASE);
+  if (!skill) return `${role}: ${text}`;
+  return `SKILL LOADED ${skill[1]}@${createHash("sha256").update(text).digest("hex").slice(0, 8)}`;
+}
+
 function partLine(part, role) {
-  if (typeof part === "string" || part.type === "text") return `${role}: ${part.text ?? part}`;
+  if (typeof part === "string") return textLine(part, role);
+  if (part.type === "text") return textLine(part.text, role);
   if (part.type === "tool_use") return `TOOL ${part.name}: ${clip(JSON.stringify(part.input))}`;
   if (part.type === "tool_result") {
     const text = resultText(part.content ?? "");
@@ -27,8 +37,15 @@ function partLine(part, role) {
   return null;
 }
 
-function linesFor(record) {
+function roleOf(record) {
+  if (record.isCompactSummary) return "SUMMARY (agent-written)";
   const role = ROLES[record.type];
+  return role && record.isSidechain ? `SIDECHAIN ${role}` : role;
+}
+
+function linesFor(record) {
+  if (record.subtype === "compact_boundary") return [`[${record.uuid}] --- COMPACTED ---`];
+  const role = roleOf(record);
   if (!role || !record.message) return [];
   const content = record.message.content;
   const parts = typeof content === "string" ? [content] : content;

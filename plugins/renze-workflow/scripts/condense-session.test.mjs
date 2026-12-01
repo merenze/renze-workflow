@@ -51,3 +51,21 @@ test("truncates long tool inputs", () => {
   const out = condense([assistant("a1", [{ type: "tool_use", name: "Write", input: { content: "y".repeat(40) } }])], "--max-result", "10");
   assert.equal(out, '[a1] TOOL Write: {"content"… (+44)\n');
 });
+
+test("marks compaction boundaries, agent-written summaries, and sidechain records", () => {
+  const out = condense([
+    { type: "system", subtype: "compact_boundary", uuid: "c1" },
+    { ...user("u1", "Summary of earlier work"), isCompactSummary: true },
+    { ...assistant("a1", [{ type: "text", text: "Subagent step" }]), isSidechain: true },
+  ]);
+  assert.equal(
+    out,
+    "[c1] --- COMPACTED ---\n" + "[u1] SUMMARY (agent-written): Summary of earlier work\n" + "[a1] SIDECHAIN ASSISTANT: Subagent step\n",
+  );
+});
+
+test("replaces loaded skill text with name and short hash", () => {
+  const skillText = "Base directory for this skill: C:\\x\\skills\\renze-tdd\n\n# Renze TDD\nrules";
+  const out = condense([user("u1", [{ type: "text", text: skillText }])]);
+  assert.match(out, /^\[u1\] SKILL LOADED renze-tdd@[0-9a-f]{8}\n$/);
+});
