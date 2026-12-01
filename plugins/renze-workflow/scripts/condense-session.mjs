@@ -55,8 +55,39 @@ function linesFor(record) {
     .map((line) => `[${record.uuid}] ${line}`);
 }
 
+function newMeta() {
+  return { sessionId: null, first: null, last: null, cwd: null, gitBranch: null, skills: [], userMessages: 0, compactions: 0, sidechainRecords: 0 };
+}
+
+function isTypedByUser(record) {
+  if (record.type !== "user" || !record.message) return false;
+  const content = record.message.content;
+  return typeof content === "string" || content.some((part) => part.type === "text");
+}
+
+function addToMeta(meta, record) {
+  meta.sessionId ??= record.sessionId ?? null;
+  meta.cwd ??= record.cwd ?? null;
+  meta.gitBranch ??= record.gitBranch ?? null;
+  if (record.timestamp) {
+    if (!meta.first || record.timestamp < meta.first) meta.first = record.timestamp;
+    if (!meta.last || record.timestamp > meta.last) meta.last = record.timestamp;
+  }
+  if (record.subtype === "compact_boundary") meta.compactions++;
+  if (record.isSidechain) meta.sidechainRecords++;
+  else if (isTypedByUser(record)) meta.userMessages++;
+  for (const line of linesFor(record)) {
+    const skill = line.match(/SKILL LOADED ([^@]+)@/);
+    if (skill && !meta.skills.includes(skill[1])) meta.skills.push(skill[1]);
+  }
+}
+
+const meta = process.argv.includes("--meta") ? newMeta() : null;
 const input = createInterface({ input: createReadStream(process.argv[2]), crlfDelay: Infinity });
 for await (const raw of input) {
   if (!raw.trim()) continue;
-  for (const line of linesFor(JSON.parse(raw))) process.stdout.write(line + "\n");
+  const record = JSON.parse(raw);
+  if (meta) addToMeta(meta, record);
+  else for (const line of linesFor(record)) process.stdout.write(line + "\n");
 }
+if (meta) process.stdout.write(JSON.stringify(meta) + "\n");

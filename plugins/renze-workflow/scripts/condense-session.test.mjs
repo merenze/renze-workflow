@@ -69,3 +69,27 @@ test("replaces loaded skill text with name and short hash", () => {
   const out = condense([user("u1", [{ type: "text", text: skillText }])]);
   assert.match(out, /^\[u1\] SKILL LOADED renze-tdd@[0-9a-f]{8}\n$/);
 });
+
+test("--meta prints session id, time range, cwd, branch, skills, and counts as JSON", () => {
+  const out = condense(
+    [
+      { ...user("u1", "Go"), sessionId: "s1", cwd: "C:/repo", gitBranch: "main", timestamp: "2026-11-01T10:00:00Z" },
+      { ...user("u2", [{ type: "text", text: "Base directory for this skill: C:/s/autonomous-development\n\nx" }]), timestamp: "2026-11-01T11:00:00Z" },
+      { type: "system", subtype: "compact_boundary", uuid: "c1" },
+      { ...assistant("a1", [{ type: "text", text: "sub" }]), isSidechain: true },
+      user("u3", [{ type: "tool_result", content: "ok" }]),
+    ],
+    "--meta",
+  );
+  assert.deepEqual(JSON.parse(out), {
+    sessionId: "s1",
+    first: "2026-11-01T10:00:00Z",
+    last: "2026-11-01T11:00:00Z",
+    cwd: "C:/repo",
+    gitBranch: "main",
+    skills: ["autonomous-development"],
+    userMessages: 2,
+    compactions: 1,
+    sidechainRecords: 1,
+  });
+});
