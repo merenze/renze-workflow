@@ -4,6 +4,7 @@
 
 ### Added
 
+- `retrospective` skill: on explicit request, analyzes past Claude Code sessions and recommends the smallest improvements to this plugin, including removals and no change. Read only; the report stays in the conversation. `scripts/condense-session.mjs` condenses a session transcript into a traceable digest (`--meta` for a one-line summary).
 - `autonomous-development` skill: an explicit, scoped grant lets the agent commit verified TDD iterations without the per-iteration pause. It pauses at mandatory boundaries, or when my input is worth the interruption.
 - `renze-tdd` gains a "Breaking changes" section: stop and ask before breaking a contract consumed outside the repository, unless already authorized.
 
