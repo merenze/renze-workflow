@@ -27,3 +27,27 @@ test("emits user and assistant text with uuid, drops other records", () => {
   ]);
   assert.equal(out, "[u1] USER: Add the endpoint\n[a1] ASSISTANT: Writing the test.\n");
 });
+
+test("summarizes tool calls and truncates tool results, keeping errors whole", () => {
+  const long = "x".repeat(50);
+  const out = condense(
+    [
+      assistant("a1", [{ type: "tool_use", name: "Bash", input: { command: "npm test" } }]),
+      user("u1", [{ type: "tool_result", content: long }]),
+      user("u2", [{ type: "tool_result", is_error: true, content: [{ type: "text", text: long }] }]),
+    ],
+    "--max-result",
+    "25",
+  );
+  assert.equal(
+    out,
+    '[a1] TOOL Bash: {"command":"npm test"}\n' +
+      `[u1] RESULT: ${"x".repeat(25)}… (+25)\n` +
+      `[u2] ERROR: ${long}\n`,
+  );
+});
+
+test("truncates long tool inputs", () => {
+  const out = condense([assistant("a1", [{ type: "tool_use", name: "Write", input: { content: "y".repeat(40) } }])], "--max-result", "10");
+  assert.equal(out, '[a1] TOOL Write: {"content"… (+44)\n');
+});
