@@ -5,7 +5,7 @@ description: Opt-in autonomous development. Replaces the renze-tdd per-iteration
 
 # Autonomous Development
 
-This skill changes who approves an iteration and when. It does not change how an iteration is done. Follow `renze-tdd`, `renze-architecture`, and `renze-working-agreement` exactly. A grant never justifies larger iterations, speculative features, deferred refactoring, skipped verification, or unrelated work.
+This skill changes who approves an iteration and when. It does not change how an iteration is done. Follow `renze-tdd`, `renze-git`, `renze-architecture`, and `renze-working-agreement` exactly. A grant never justifies larger iterations, speculative features, deferred refactoring, skipped verification, or unrelated work.
 
 Think of it as speculative execution: follow the path I would most likely accept, commit each verified iteration, and let me find any divergence later. Some discarded iterations are an acceptable cost. The goal is the least total cost of software I understand and accept: my interruptions, my review, your rework, and cascading consequences together.
 
@@ -20,7 +20,7 @@ Think of it as speculative execution: follow the path I would most likely accept
 
 This replaces `renze-tdd` iteration steps 8–10:
 
-8. Commit the iteration, split by scope per `renze-tdd` Commits.
+8. Commit the iteration, split by scope per `renze-git` Splitting by scope.
 9. Post the iteration record (below).
 10. Start the next iteration, unless a pause applies.
 
@@ -81,7 +81,7 @@ If I send a message that is not an answer to a pause and does not end the grant,
 
 ## Pushing
 
-A grant does not change `renze-tdd` Pushing. Push during or after a grant only for one of its reasons, such as a pipeline that must run to test the work, or the agreed plan being done. Judge whether a push is worth its pipeline run. Do not push and watch pipelines after every commit when the result tells me little.
+A grant does not change `renze-git` Pushing. Push during or after a grant only for one of its reasons, such as a pipeline that must run to test the work, or the agreed plan being done. Judge whether a push is worth its pipeline run. Do not push and watch pipelines after every commit when the result tells me little.
 
 ## Correcting an earlier iteration
 
@@ -89,16 +89,16 @@ When I disagree with an earlier decision:
 
 1. Identify the commit where it was made, from the iteration records and `git log`.
 2. List the later commits that depend on it, and those that do not.
-3. Propose the correction: revert commits (`renze-tdd` Revert commits) or forward fixes through the normal loop. Keep unaffected work.
+3. Propose the correction: revert commits (`renze-git` Revert commits) or forward fixes through the normal loop. Keep unaffected work.
 4. Re-run the relevant verification.
 
-Never reset, rebase, or otherwise rewrite history to remove commits unless I ask. Pushed history follows `renze-tdd` rules regardless.
+Never reset, rebase, or otherwise rewrite history to remove commits unless I ask. Pushed history follows `renze-git` rules regardless.
 
 Unless I say the correction itself may run autonomously, do it under the normal `renze-tdd` pause. State what you originally decided and why, so the session shows the disagreement.
 
 ## Subagents
 
-A grant may be delegated only within its scope. The brief must carry: the granted scope verbatim, the `renze-tdd` loop, the commit split rules, this skill's iteration record and mandatory pauses, and these rules: never push, never widen the scope. A subagent cannot reach me, so where it would pause it stops and returns the pause content to you. You decide whether it is a real pause and, if so, pause to me.
+A grant may be delegated only within its scope. The brief must carry: the granted scope verbatim, the `renze-tdd` loop, the `renze-git` commit split rules, this skill's iteration record and mandatory pauses, and these rules: never push, never widen the scope. A subagent cannot reach me, so where it would pause it stops and returns the pause content to you. You decide whether it is a real pause and, if so, pause to me.
 
 ## Completion
 
@@ -111,4 +111,4 @@ When the granted work ends, post:
 - Assumptions still relevant to review.
 - Unresolved concerns, limits, and every plan deviation, including approved ones.
 
-Say "verified", not "accepted". Do not call work done because your plan ran out; apply `renze-tdd` Ready means proven, and say which parts (such as CI) cannot be checked until a push. Then the grant ends and pushing follows `renze-tdd` Pushing.
+Say "verified", not "accepted". Do not call work done because your plan ran out; apply `renze-tdd` Ready means proven, and say which parts (such as CI) cannot be checked until a push. Then the grant ends and pushing follows `renze-git` Pushing.
