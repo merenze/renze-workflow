@@ -4,12 +4,14 @@
 
 ### Added
 
+- `renze-git` skill: commit headers, splitting a diff by artifact scope, when to push, rebasing another branch in, resolving conflicts, and revert commits. These rules apply outside a TDD loop too, so they no longer live in `renze-tdd`. It replaces `caveman-commit`.
 - `retrospective` skill: on explicit request, analyzes past Claude Code sessions and recommends the smallest improvements to this plugin, including removals and no change. Read only; the report stays in the conversation. `scripts/condense-session.mjs` condenses a session transcript into a traceable digest (`--meta` for a one-line summary).
 - `autonomous-development` skill: an explicit, scoped grant lets the agent commit verified TDD iterations without the per-iteration pause. It pauses at mandatory boundaries, or when my input is worth the interruption.
 - `renze-tdd` gains a "Breaking changes" section: stop and ask before breaking a contract consumed outside the repository, unless already authorized.
 
 ### Changed
 
+- `renze-tdd` no longer holds git mechanics. It keeps authority over when an iteration may be committed and cites `renze-git` for how. `autonomous-development` and the commit policy cite `renze-git` for commit splitting, pushing, reverts, and history.
 - `renze-tdd` steps 8–10 are now "the approval step"; an autonomous grant replaces it. The commit, subagent, pushing, and priority rules say so explicitly.
 
 - The agent now commits approved iterations itself, with Conventional Commit headers scoped to one artifact each. See [Commit policy](commit-policy.md).
