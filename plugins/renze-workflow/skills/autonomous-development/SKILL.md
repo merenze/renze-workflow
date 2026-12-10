@@ -1,6 +1,6 @@
 ---
 name: autonomous-development
-description: Opt-in autonomous development. Replaces the renze-tdd per-iteration approval pause with local commits for a scope I explicitly grant, pausing only at mandatory boundaries or when my input is worth the interruption. WHEN: I explicitly authorize autonomous work ("next five iterations autonomously", "implement the rest of this use case autonomously", "build this feature autonomously"); resuming after an autonomous pause; correcting an earlier autonomous iteration. Never on your own initiative.
+description: Opt-in autonomous development. Replaces the renze-tdd per-iteration approval pause with local commits for a scope I explicitly grant, pausing only at mandatory boundaries or when my input is worth the interruption. WHEN: I explicitly authorize autonomous work ("work this autonomously", "next five iterations autonomously", "build this feature autonomously, stop before the PR"); with no extent named, the grant defaults to implement and deliver (a PR and its automated review threads on a working branch; a push on the default branch); resuming after an autonomous pause; correcting an earlier autonomous iteration. Never on your own initiative.
 ---
 
 # Autonomous Development
@@ -11,10 +11,26 @@ Think of it as speculative execution: follow the path I would most likely accept
 
 ## The grant
 
-- A grant exists only when I explicitly authorize autonomous work and name its extent. Restate the extent in one line before the first iteration. If the extent is ambiguous, ask once.
+- A grant exists only when I explicitly authorize autonomous work. Restate its extent in one line before the first iteration. If the extent is ambiguous, ask once.
 - It covers that work only. It does not extend to the next task, a follow-up, or the rest of the session.
 - It ends when the granted work is complete, when I say stop (or "normal mode", or similar), or when I revoke it. Then the `renze-tdd` approval pause applies again.
-- A grant authorizes local commits of verified iterations. Nothing else. Pushing, merging, PRs, history rewrites, deployments, and every other operation keep their existing rules.
+
+### Default extent
+
+When I authorize autonomous work without naming an extent, the grant covers delivering the current work:
+
+1. Implement it: the agreed plan if one exists; otherwise my instructions, or the work item being worked (issue, card, ticket, or story).
+2. Deliver it the way the work is set up:
+   - On a working branch: push it and open a PR. Then respond to the review threads opened automatically on the PR when it is created, such as AI or bot review comments. Fix what is warranted through the normal loop, push, and reply to each thread. Do not wait for or poll for threads that arrive later.
+   - On the default branch, where I work directly: push it per `renze-git` Pushing. There is no PR and no review threads.
+
+The grant ends there. Merging is never included. Do not create a branch or PR just to fit this default when I am working on the default branch, and do not push the default branch when I am working on a branch.
+
+When I name an extent, it replaces the default. It can be shorter ("stop before the PR", "next three iterations") or longer. When restating a default extent, say it is the default, so I can correct it before work starts.
+
+### What a grant authorizes
+
+Local commits of verified iterations, plus whatever its extent explicitly includes, such as the delivery of the default extent. Nothing else. Merging, history rewrites, deployments, and every other operation keep their existing rules.
 
 ## The approval step under a grant
 
@@ -81,7 +97,7 @@ If I send a message that is not an answer to a pause and does not end the grant,
 
 ## Pushing
 
-A grant does not change `renze-git` Pushing. Push during or after a grant only for one of its reasons, such as a pipeline that must run to test the work, or the agreed plan being done. Judge whether a push is worth its pipeline run. Do not push and watch pipelines after every commit when the result tells me little.
+A grant does not change `renze-git` Pushing, except that an extent including delivery (such as the default) authorizes the pushes it needs. Otherwise push during or after a grant only for one of its reasons, such as a pipeline that must run to test the work, or the agreed plan being done. Judge whether a push is worth its pipeline run. Do not push and watch pipelines after every commit when the result tells me little.
 
 ## Correcting an earlier iteration
 
@@ -110,5 +126,6 @@ When the granted work ends, post:
 - Consequential independent decisions and their reasons, each with the short sha of the commit that made it. Flag those made under the most uncertainty first, for review priority.
 - Assumptions still relevant to review.
 - Unresolved concerns, limits, and every plan deviation, including approved ones.
+- When the extent included a PR: its link, and each automated review thread with how it was resolved.
 
 Say "verified", not "accepted". Do not call work done because your plan ran out; apply `renze-tdd` Ready means proven, and say which parts (such as CI) cannot be checked until a push. Then the grant ends and pushing follows `renze-git` Pushing.
