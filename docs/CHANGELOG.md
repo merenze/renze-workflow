@@ -12,6 +12,7 @@
 ### Changed
 
 - `renze-tdd` no longer holds git mechanics. It keeps authority over when an iteration may be committed and cites `renze-git` for how. `autonomous-development` and the commit policy cite `renze-git` for commit splitting, pushing, reverts, and history.
+- `autonomous-development`: a grant with no named extent now defaults to implementing the plan (or instructions, or work item) and delivering it: on a working branch, push, open a PR, and answer the review threads opened automatically at creation; on the default branch, push. A named extent replaces the default.
 - `renze-tdd` steps 8–10 are now "the approval step"; an autonomous grant replaces it. The commit, subagent, pushing, and priority rules say so explicitly.
 
 - The agent now commits approved iterations itself, with Conventional Commit headers scoped to one artifact each. See [Commit policy](commit-policy.md).
