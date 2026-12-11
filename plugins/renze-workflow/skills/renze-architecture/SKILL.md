@@ -13,6 +13,8 @@ Follow these rules unless there is a compelling reason not to.
 - Keep code that changes together together. Separate code that changes independently.
 - Do not mix business logic, infrastructure, formatting, and integration concerns.
 - Judge extraction by volatility, not size. Split a unit that changes for two reasons; leave a long unit that changes for one.
+- The second reason to change must exist today: a requirement, a caller, or a change already planned. A plausible future reason is not one.
+- Start with a private method. Extract a class only when a second caller needs it, it sits on a boundary, or its caller's tests cannot reach a branch through the caller.
 
 ## Organization
 
@@ -46,7 +48,7 @@ Dependencies point toward business logic. The domain never depends on applicatio
 
 ## Interfaces
 
-Extract classes freely for single responsibility. Extract an interface only when it:
+Extract a class when the Responsibilities rules call for one. Extract an interface only when it:
 
 - Isolates an external or nondeterministic dependency (I/O, persistence, third-party APIs, time, randomness)
 - Defines an architectural boundary between layers
@@ -85,6 +87,8 @@ If none apply, use the real `Gizmo`. If one starts to apply later, extract `IGiz
 
 - Enforce an invariant where the value is constructed, not where it is consumed.
 - When a caller normalizes, re-checks, defaults, or compensates for a value it was given, the defect is in the type that produced it. Fix it there and delete the compensation.
+- Model a distinction in a type only when a requirement or a caller branches on it. A distinction that exists in the data but changes nothing downstream stays out of the type.
+- A result type earns its place by crossing a boundary or having several consumers. Inside one class, return a tuple or use locals.
 - Several callers each compensating confirms the defect. It is not a reason for a shared helper.
 - Prefer fixing or upgrading an upstream dependency over a local workaround. When a workaround is still right, state what upstream change retires it.
 - Put a cross-cutting concern in the library that owns the surrounding mechanism, so every consumer gets it. Disclose the release-coupling cost; do not let it decide alone.
@@ -128,6 +132,8 @@ Leave existing rule-breaking comments alone unless asked; do not add more in tha
 ## Refactoring checklist
 
 Before finalizing code, evaluate naming, responsibilities, dependency structure, abstraction levels, duplication, and testability. Refactor when it improves clarity or maintainability.
+
+When a change makes an existing extraction carry more, such as a new dependency or a result type it must hand back, check that the extraction still earns its place. Folding it back into its caller is a valid refactor.
 
 Code added earlier in the current PR is in scope. Restructuring it is the refactor step of the same red-green-refactor cycle, not an unrelated refactor. Deferring it ships a structure already known to be wrong, plus the scaffolding holding it up.
 
