@@ -17,7 +17,7 @@ Follow this loop by default unless I explicitly say otherwise.
 ## The iteration
 
 1. Identify the **next logical step in the application use case** being implemented.
-2. Write or update the **smallest failing test case(s)** needed for that step.
+2. Write or update the **smallest failing test case(s)** needed for that step, unless it needs none (see When a change needs a test).
 3. Run the tests and confirm the new test(s) fail for the expected reason.
 4. Implement the **smallest change** needed to make those test(s) pass.
 5. Run the relevant tests again and confirm they pass.
@@ -98,12 +98,21 @@ If `Gadget.DoThis()` must call `Gizmo.DoThis()` and then `Gizmo.DoThat()`:
 
 - Make the smallest change that satisfies the current failing test(s).
 - Add no member, field, parameter, dependency, or test that the current failing test does not exercise. An unused logger field is scope creep.
-- Do not test purely declarative configuration (one column mapping, one attribute) unless every sibling would get the same test.
 - Before proposing a slice, name the use-case or card requirement it satisfies. If it satisfies none, do not propose it. Verification that belonged in an earlier slice is not a slice of its own.
 - No speculative abstractions, no unrelated refactors, no future workflow steps.
 - Do not propose a standalone refactor PR or a large redesign mid-task. Fold small fixes into the current slice; write larger ideas up as a deferred proposal.
-- A fix is never too small for the loop. A one-line bug fix is still a full slice with a red test.
+- A fix is never too small for the loop. A one-line fix is still a full slice; whether it needs a red test is decided by When a change needs a test.
 - If you notice other useful work, mention it in the summary. Do not do it before approval unless the current tests need it.
+
+## When a change needs a test
+
+A change needs a test when it changes behavior: a branch, a calculation, a transformation, ordering, error handling, or an agreement between two places that can drift apart (code that reads a key a file defines, a mapper and the schema it maps).
+
+A change needs no test when it only edits data the code passes through unchanged (a config value, a display string, a constant, one mapping entry) and the only possible assertion restates the new value. Verify those by review, and say so in the summary.
+
+Before writing a test, name the plausible future change it would catch that review would not. If the only answer is "someone deliberately editing this same value", do not write it.
+
+This applies to bug fixes too. A logic fix, however small, still gets a red test first. A data fix gets none: skip steps 2 and 3 of the iteration, and still run the existing tests.
 
 ## Testing
 
