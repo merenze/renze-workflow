@@ -7,7 +7,7 @@ My personal Claude Code marketplace, holding my development workflow as skills.
 | `renze-tdd`          | Strict red-green-refactor loop with an approval pause after every iteration             |
 | `renze-git`          | Commit headers, splitting a diff by scope, when to push, rebasing, conflicts, reverts   |
 | `renze-architecture` | Architecture rules, the heavy-collaborator test, refactoring checklist, smell reporting |
-| `renze-working-agreement` | Evidence before claims, exact scope, look before asking, plans, writing |
+| `renze-working-agreement` | Evidence before claims, exact scope, look before asking, plans, writing, marking comments posted as me |
 | `autonomous-development` | Default when implementing an approved plan, otherwise opt-in: run many TDD iterations without the per-iteration pause, for a granted scope; by default, implement and deliver (PR plus its automated review threads, or a push on the default branch) |
 | `retrospective` | On request: analyze past sessions and recommend plugin improvements, read only |
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `renze-working-agreement` gains "Posting as me": a comment or thread reply posted under my identity in an online discussion starts with a bold `[Claude]` on its own line, written in the target's format (Markdown `**[Claude]**`, HTML `<strong>[Claude]</strong>`, Jira `*[Claude]*`, or plain `[Claude]`). Bodies of created items (issues, cards, features, epics, PR descriptions) and commit messages do not.
+
 ## 1.6.0 — 2026-12-17
 
 ### Changed

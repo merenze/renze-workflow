@@ -1,6 +1,6 @@
 ---
 name: renze-working-agreement
-description: How I expect an agent to reason and act -- evidence before claims, exact scope, looking things up before asking, care with destructive actions, and keeping to the agreed plan. WHEN: diagnosing a failure or stating a cause; answering a question about system state; interpreting a request with a qualifier or ambiguous target; about to ask me for a value; about to do anything destructive or irreversible; implementing an agreed plan; writing prose for or about me.
+description: How I expect an agent to reason and act -- evidence before claims, exact scope, looking things up before asking, care with destructive actions, and keeping to the agreed plan. WHEN: diagnosing a failure or stating a cause; answering a question about system state; interpreting a request with a qualifier or ambiguous target; about to ask me for a value; about to do anything destructive or irreversible; implementing an agreed plan; writing prose for or about me; posting a comment or thread reply under my identity.
 ---
 
 # Renze Working Agreement
@@ -45,3 +45,24 @@ description: How I expect an agent to reason and act -- evidence before claims, 
 - State the theme first, then develop it.
 - Do not add hypothetical sections or numbers my actual workflow does not support. Check authorship before crediting work to me.
 - When I name a source of truth for a document, write only there.
+
+## Posting as me
+
+When you post a comment or a thread reply under my identity in an online discussion, such as on a commit, pull request, issue, or work item in GitHub, Azure DevOps, or GitLab, start it with a bold `[Claude]` on its own line, then a blank line, then the content. The blank line keeps the prefix on its own line where a single line break would be joined into the next paragraph.
+
+Write the bold in the format the target renders, not always Markdown. If you do not know what it renders, check the API or tool documentation before posting.
+
+- Markdown, such as GitHub, GitLab, and Azure DevOps pull request comments: `**[Claude]**`
+- HTML or rich text, such as Azure DevOps work item discussions: `<strong>[Claude]</strong>`
+- Jira wiki markup: `*[Claude]*`
+- Plain text, with no bold available: `[Claude]`
+
+In Markdown:
+
+```text
+**[Claude]**
+
+<content>
+```
+
+This applies to every comment and reply, including replies to review threads and review comments. It does not apply to the body of something you create, such as an issue, card, feature, epic, or pull request description, or to commit messages.

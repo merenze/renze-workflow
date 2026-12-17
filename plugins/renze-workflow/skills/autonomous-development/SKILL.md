@@ -25,7 +25,7 @@ When I approve a plan or authorize autonomous work without naming an extent, the
 
 1. Implement it: the agreed plan if one exists; otherwise my instructions, or the work item being worked (issue, card, ticket, or story).
 2. Deliver it the way the work is set up:
-   - On a working branch: push it and open a PR. Then respond to the review threads opened automatically on the PR when it is created, such as AI or bot review comments. Fix what is warranted through the normal loop, push, and reply to each thread. Do not wait for or poll for threads that arrive later.
+   - On a working branch: push it and open a PR. Then respond to the review threads opened automatically on the PR when it is created, such as AI or bot review comments. Fix what is warranted through the normal loop, push, and reply to each thread (`renze-working-agreement` Posting as me). Do not wait for or poll for threads that arrive later.
    - On the default branch, where I work directly: push it per `renze-git` Pushing. There is no PR and no review threads.
 
 The grant ends there. Merging is never included. Do not create a branch or PR just to fit this default when I am working on the default branch, and do not push the default branch when I am working on a branch.
