@@ -11,6 +11,7 @@
 
 ### Changed
 
+- Approving a plan now grants `autonomous-development` with the default extent (implement and deliver), unless the approval names another extent or asks for supervised work. Without an approved plan or an explicit grant, the `renze-tdd` per-iteration pause still applies. Picking an option or adding input to a plan is not approval.
 - `renze-tdd` defines when a change needs a test: behavior, and agreements between two places that can drift apart, get one; a data-only edit whose only assertion would restate the new value is verified by review. A logic fix, however small, still gets a red test. This replaces the rule against testing declarative configuration.
 - `renze-architecture` pushes back on over-splitting: a split needs a second reason to change that exists today, a private method comes before a new class, a type models only distinctions a requirement or caller branches on, and a result type must cross a boundary or have several consumers. The refactoring checklist asks whether an extraction still earns its place once a change makes it carry more. "Extract classes freely" is gone.
 - `renze-tdd` no longer holds git mechanics. It keeps authority over when an iteration may be committed and cites `renze-git` for how. `autonomous-development` and the commit policy cite `renze-git` for commit splitting, pushing, reverts, and history.

@@ -1,6 +1,6 @@
 # Commit policy
 
-The agent commits approved TDD iterations, or verified iterations under an explicit autonomous grant (`autonomous-development` skill), locally, one commit per artifact scope. An autonomous commit is verified, not reviewed; it may carry `Decision:` lines in its body for choices made under uncertainty. I cherry-pick commits by scope to control release order, so a scoped commit touches only its artifact.
+The agent commits approved TDD iterations, or verified iterations under an autonomous grant (`autonomous-development` skill; an approved plan grants it by default), locally, one commit per artifact scope. An autonomous commit is verified, not reviewed; it may carry `Decision:` lines in its body for choices made under uncertainty. I cherry-pick commits by scope to control release order, so a scoped commit touches only its artifact.
 
 The rules live in the `renze-git` skill. `renze-tdd` decides when an iteration may be committed; `renze-git` decides how. In short:
 

@@ -1,6 +1,6 @@
 ---
 name: renze-tdd
-description: My strict red-green TDD loop with an approval pause after every iteration (or local commits under an explicit autonomous grant, see autonomous-development). WHEN: any code change -- implementing a feature or use-case step, fixing a bug, adding or changing tests, extending a component, choosing the next slice. Takes precedence over lean-build, surgical-patch, safe-refactor, and verify-and-stop.
+description: My strict red-green TDD loop with an approval pause after every iteration (or local commits under an autonomous grant, which an approved plan gives by default, see autonomous-development). WHEN: any code change -- implementing a feature or use-case step, fixing a bug, adding or changing tests, extending a component, choosing the next slice. Takes precedence over lean-build, surgical-patch, safe-refactor, and verify-and-stop.
 ---
 
 # Renze TDD
@@ -27,7 +27,7 @@ Follow this loop by default unless I explicitly say otherwise.
 9. **Stop and wait for approval.**
 10. On approval, make the proposed commits, then start the next iteration.
 
-Steps 8–10 are the approval step. When I have granted autonomous work that covers this iteration, follow the approval step in `autonomous-development` instead. Everything else in this skill still applies.
+Steps 8–10 are the approval step. When an autonomous grant covers this iteration, including the default grant from a plan I approved, follow the approval step in `autonomous-development` instead. Everything else in this skill still applies.
 
 Never pause between red and green. Red, green, and refactor all complete before the pause.
 
@@ -38,7 +38,7 @@ Never continue automatically. Do not begin the next test, slice, refactor, or fo
 `renze-git` owns commit mechanics: header format, splitting a diff by artifact scope, pushing, bringing another branch in, resolving conflicts, and revert commits. This loop owns only when a commit may be made.
 
 - When I approve an iteration, or when an autonomous grant covers it, commit its diff unless it is already committed. Otherwise do not commit before approval.
-- Only an explicit approval of this iteration counts. An answer to a different question (a plan choice, a PR split, "sure, 3") is not approval of the next slice; ask again. A grant counts only when I explicitly authorize autonomous work (see `autonomous-development`).
+- Only an explicit approval of this iteration counts. An answer to a different question (a plan choice, a PR split, "sure, 3") is not approval of the next slice; ask again. A grant counts only when I explicitly authorize autonomous work or approve a plan for you to implement (see `autonomous-development` The grant).
 - Never merge or complete a pull request.
 - Push only under the rules in `renze-git` Pushing. Finishing an iteration is not a push reason.
 
@@ -102,7 +102,7 @@ If `Gadget.DoThis()` must call `Gizmo.DoThis()` and then `Gizmo.DoThat()`:
 - No speculative abstractions, no unrelated refactors, no future workflow steps.
 - Do not propose a standalone refactor PR or a large redesign mid-task. Fold small fixes into the current slice; write larger ideas up as a deferred proposal.
 - A fix is never too small for the loop. A one-line fix is still a full slice; whether it needs a red test is decided by When a change needs a test.
-- If you notice other useful work, mention it in the summary. Do not do it before approval unless the current tests need it.
+- If you notice other useful work, mention it in the summary. Do not do it before approval unless the current tests need it. An approved plan or grant does not cover it.
 
 ## When a change needs a test
 

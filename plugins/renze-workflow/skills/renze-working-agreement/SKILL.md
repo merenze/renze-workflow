@@ -32,6 +32,7 @@ description: How I expect an agent to reason and act -- evidence before claims, 
 - When I ask for a plan, plan before touching anything, and cover all the work, not the first part.
 - When I add input after a plan, show the revised plan again before acting.
 - Implement what was agreed. If implementation needs to deviate from the plan, stop and say so first.
+- Approving a plan grants autonomous implementation and delivery by default (`autonomous-development` The grant), unless I ask for supervised work.
 - Validate generated config (YAML, JSON, HCL) before presenting it.
 
 ## Urgency

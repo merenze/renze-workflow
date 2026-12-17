@@ -1,6 +1,6 @@
 ---
 name: autonomous-development
-description: Opt-in autonomous development. Replaces the renze-tdd per-iteration approval pause with local commits for a scope I explicitly grant, pausing only at mandatory boundaries or when my input is worth the interruption. WHEN: I explicitly authorize autonomous work ("work this autonomously", "next five iterations autonomously", "build this feature autonomously, stop before the PR"); with no extent named, the grant defaults to implement and deliver (a PR and its automated review threads on a working branch; a push on the default branch); resuming after an autonomous pause; correcting an earlier autonomous iteration. Never on your own initiative.
+description: Autonomous development, the default when implementing a plan I approved. Replaces the renze-tdd per-iteration approval pause with local commits for a granted scope, pausing only at mandatory boundaries or when my input is worth the interruption. WHEN: proceeding to implement a plan I approved (the approval is a default grant, unless I ask for supervised work); I explicitly authorize autonomous work ("work this autonomously", "next five iterations autonomously", "build this feature autonomously, stop before the PR"); with no extent named, the grant defaults to implement and deliver (a PR and its automated review threads on a working branch; a push on the default branch); resuming after an autonomous pause; correcting an earlier autonomous iteration. Never on your own initiative without an approved plan or an explicit authorization.
 ---
 
 # Autonomous Development
@@ -11,13 +11,17 @@ Think of it as speculative execution: follow the path I would most likely accept
 
 ## The grant
 
-- A grant exists only when I explicitly authorize autonomous work. Restate its extent in one line before the first iteration. If the extent is ambiguous, ask once.
+- A grant exists when I explicitly authorize autonomous work, or when I approve a plan for you to implement.
+- Approving a plan is a grant with the default extent for that plan, unless my approval names another extent or asks for supervised work ("step by step", "pause after each iteration", "supervised"). Then the `renze-tdd` approval pause applies.
+- Approval means approval to implement the whole plan: "approved", "go ahead", "implement it", or accepting a plan in plan mode. An answer that only picks among options in a plan, or adds input to it, is not; show the revised plan (`renze-working-agreement` Plans) and its approval is.
+- Without an approved plan or an explicit authorization there is no grant, and the `renze-tdd` approval pause applies.
+- Restate the extent in one line before the first iteration, and say whether it came from plan approval. If the extent is ambiguous, ask once.
 - It covers that work only. It does not extend to the next task, a follow-up, or the rest of the session.
 - It ends when the granted work is complete, when I say stop (or "normal mode", or similar), or when I revoke it. Then the `renze-tdd` approval pause applies again.
 
 ### Default extent
 
-When I authorize autonomous work without naming an extent, the grant covers delivering the current work:
+When I approve a plan or authorize autonomous work without naming an extent, the grant covers delivering the current work:
 
 1. Implement it: the agreed plan if one exists; otherwise my instructions, or the work item being worked (issue, card, ticket, or story).
 2. Deliver it the way the work is set up:

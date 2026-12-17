@@ -12,7 +12,7 @@
     {
       "name": "renze-workflow",
       "source": "./plugins/renze-workflow",
-      "description": "Strict red-green TDD with an approval pause after every iteration (or opt-in autonomous runs), workflow-driven slicing, and my architecture rules.",
+      "description": "Strict red-green TDD with an approval pause after every iteration (or autonomous runs, the default for an approved plan), workflow-driven slicing, and my architecture rules.",
       "version": "1.5.0",
       "category": "workflow",
       "keywords": ["tdd", "architecture", "workflow", "personal"]
