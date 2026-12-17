@@ -1,25 +1,62 @@
 # Changelog
 
-## Unreleased
+## 1.6.0 — 2026-12-17
+
+### Changed
+
+- Approving a plan now grants `autonomous-development` with the default extent (implement and deliver), unless the approval names another extent or asks for supervised work. Without an approved plan or an explicit grant, the `renze-tdd` per-iteration pause still applies. Picking an option or adding input to a plan is not approval.
+
+## 1.5.0 — 2026-12-14
+
+### Changed
+
+- `renze-tdd` defines when a change needs a test: behavior, and agreements between two places that can drift apart, get one; a data-only edit whose only assertion would restate the new value is verified by review. A logic fix, however small, still gets a red test. This replaces the rule against testing declarative configuration.
+- `renze-architecture` pushes back on over-splitting: a split needs a second reason to change that exists today, a private method comes before a new class, a type models only distinctions a requirement or caller branches on, and a result type must cross a boundary or have several consumers. The refactoring checklist asks whether an extraction still earns its place once a change makes it carry more. "Extract classes freely" is gone.
+- `autonomous-development`: a grant with no named extent now defaults to implementing the plan (or instructions, or work item) and delivering it: on a working branch, push, open a PR, and answer the review threads opened automatically at creation; on the default branch, push. A named extent replaces the default.
+
+## 1.4.0 — 2026-12-02
 
 ### Added
 
 - `renze-git` skill: commit headers, splitting a diff by artifact scope, when to push, rebasing another branch in, resolving conflicts, and revert commits. These rules apply outside a TDD loop too, so they no longer live in `renze-tdd`. It replaces `caveman-commit`.
+
+### Changed
+
+- `renze-tdd` no longer holds git mechanics. It keeps authority over when an iteration may be committed and cites `renze-git` for how. `autonomous-development` and the commit policy cite `renze-git` for commit splitting, pushing, reverts, and history.
+
+## 1.3.0 — 2026-12-01
+
+### Added
+
 - `retrospective` skill: on explicit request, analyzes past Claude Code sessions and recommends the smallest improvements to this plugin, including removals and no change. Read only; the report stays in the conversation. `scripts/condense-session.mjs` condenses a session transcript into a traceable digest (`--meta` for a one-line summary).
+
+## 1.2.0 — 2026-11-30
+
+### Added
+
 - `autonomous-development` skill: an explicit, scoped grant lets the agent commit verified TDD iterations without the per-iteration pause. It pauses at mandatory boundaries, or when my input is worth the interruption.
 - `renze-tdd` gains a "Breaking changes" section: stop and ask before breaking a contract consumed outside the repository, unless already authorized.
 
 ### Changed
 
-- Approving a plan now grants `autonomous-development` with the default extent (implement and deliver), unless the approval names another extent or asks for supervised work. Without an approved plan or an explicit grant, the `renze-tdd` per-iteration pause still applies. Picking an option or adding input to a plan is not approval.
-- `renze-tdd` defines when a change needs a test: behavior, and agreements between two places that can drift apart, get one; a data-only edit whose only assertion would restate the new value is verified by review. A logic fix, however small, still gets a red test. This replaces the rule against testing declarative configuration.
-- `renze-architecture` pushes back on over-splitting: a split needs a second reason to change that exists today, a private method comes before a new class, a type models only distinctions a requirement or caller branches on, and a result type must cross a boundary or have several consumers. The refactoring checklist asks whether an extraction still earns its place once a change makes it carry more. "Extract classes freely" is gone.
-- `renze-tdd` no longer holds git mechanics. It keeps authority over when an iteration may be committed and cites `renze-git` for how. `autonomous-development` and the commit policy cite `renze-git` for commit splitting, pushing, reverts, and history.
-- `autonomous-development`: a grant with no named extent now defaults to implementing the plan (or instructions, or work item) and delivering it: on a working branch, push, open a PR, and answer the review threads opened automatically at creation; on the default branch, push. A named extent replaces the default.
 - `renze-tdd` steps 8–10 are now "the approval step"; an autonomous grant replaces it. The commit, subagent, pushing, and priority rules say so explicitly.
 
-- The agent now commits approved iterations itself, with Conventional Commit headers scoped to one artifact each. See [Commit policy](commit-policy.md).
+## 1.1.0 — 2026-11-30
+
+### Changed
+
+- `renze-tdd` prefers a rebase over a merge to bring in another branch, and stops to ask before rewriting pushed commits. On conflicts it resolves what it confidently can, never aborts, and hands the rest to me.
+
+## 1.0.0 — 2026-11-30
+
+### Changed
+
 - The hook no longer blocks a plain `git push`. It blocks only force push, merge, `gh pr merge`, and completing a PR. `RENZE_PUSH_GRANTED_AGENTS` and `RENZE_PUSH_ALLOWED_REMOTES` are gone.
 - `renze-tdd` gains a "Pushing" section: stack commits locally and push only for a listed reason, such as a pipeline deploy for testing, a pull request, or finished work.
-- `renze-tdd` prefers a rebase over a merge to bring in another branch, and stops to ask before rewriting pushed commits. On conflicts it resolves what it confidently can, never aborts, and hands the rest to me.
+
+## 0.2.0 — 2026-11-30
+
+### Changed
+
+- The agent now commits approved iterations itself, with Conventional Commit headers scoped to one artifact each. See [Commit policy](commit-policy.md).
 - Revert commits use a Conventional header, `revert(scope): Revert "<original header>"`, never git's default.
