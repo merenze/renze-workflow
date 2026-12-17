@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Personal Claude Code marketplace for my development workflow: strict TDD with approval gates and my architecture rules.",
-    "version": "1.6.0"
+    "version": "1.7.0"
   },
   "plugins": [
     {
       "name": "renze-workflow",
       "source": "./plugins/renze-workflow",
       "description": "Strict red-green TDD with an approval pause after every iteration (or autonomous runs, the default for an approved plan), workflow-driven slicing, and my architecture rules.",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "category": "workflow",
       "keywords": ["tdd", "architecture", "workflow", "personal"]
     }
