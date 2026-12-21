@@ -33,7 +33,7 @@ When I name an extent, it replaces the default. It can be shorter ("stop before 
 
 ### What a grant authorizes
 
-Local commits of verified iterations, plus whatever its extent explicitly includes, such as the delivery of the default extent. Nothing else. Merging, history rewrites, deployments, and every other operation keep their existing rules.
+Local commits of verified iterations, plus whatever its extent explicitly includes, such as the delivery of the default extent. Nothing else. Merging, history rewrites, deployments, and every other operation keep their existing rules. A pull request from a fork into its upstream repository is never covered by a grant, however it is worded; see `renze-git` Pull requests.
 
 ## The approval step under a grant
 
