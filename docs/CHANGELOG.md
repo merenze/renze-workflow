@@ -49,6 +49,7 @@
 
 ### Added
 
+- `renze-git` gains a "Pull requests" section: a pull request goes only into a branch of the same repository, and a fork-to-upstream pull request is never opened under autonomous development, even when upstream invited one. The agent prepares the branch, diff, and PR body and hands it over; only my explicit authorization of that pull request opens it. `autonomous-development` says a grant never covers it.
 - `renze-git` skill: commit headers, splitting a diff by artifact scope, when to push, rebasing another branch in, resolving conflicts, and revert commits. These rules apply outside a TDD loop too, so they no longer live in `renze-tdd`. It replaces `caveman-commit`.
 
 ### Changed
