@@ -63,7 +63,7 @@ Before each push, name the reason in one line. Then push the whole stack with a 
 
 Suggest, never push on your own: when the oldest unpushed commit on the working branch is 24 hours old or more, offer a push as an off-machine backup. Check at the approval pause with `git log HEAD --not --remotes --format=%cI | tail -1`.
 
-Push only the branch you are working on, even when it is the default branch. Never push anything that would deploy to production unless I ask for that push. Never force push; the hook blocks it.
+Push only the branch you are working on, even when it is the default branch. Never push anything that would deploy to production unless I ask for that push. Never force push, with one exception: publishing a rebase of your own working branch, as described in Rebasing a pushed branch. The hook blocks every other form.
 
 ## Incorporating another branch
 
@@ -75,7 +75,27 @@ To bring another branch into the working branch, rebase; never merge. The usual 
 
 Never use an interactive rebase.
 
-A rebase rewrites commits. If it would rewrite any commit already pushed, publishing the result needs a force push, which is mine. Check beforehand with `git log --oneline origin/<branch>..origin/<working-branch>`. Any output is a pushed commit the rebase would rewrite: stop and ask before rebasing. A working branch with no remote has nothing pushed.
+### Rebasing a pushed branch
+
+A rebase rewrites commits. Check beforehand with `git log --format='%h %ae %s' origin/<branch>..origin/<working-branch>`. Any output is a pushed commit the rebase would rewrite, so publishing the result needs a force push. A working branch with no remote has nothing pushed.
+
+Rebase pushed commits only for a real conflict or a required update, never to tidy history or because the branch is merely behind. An `autonomous-development` grant covers this, under the same conditions. The reasons in Pushing still decide when to push.
+
+1. `git fetch`, then record the full sha of the remote branch: `git rev-parse origin/<working-branch>`. Confirm that your local branch contains it: `git merge-base --is-ancestor <sha> HEAD`. If it does not, integrate the missing commits first.
+2. Stop and ask before rebasing if any of these holds:
+   - the branch is the repository's default, or a protected or long-lived shared branch
+   - a pushed commit it would rewrite is someone else's
+   - another branch is stacked on it: `git branch -r --contains <oldest rewritten commit>` lists a branch other than this one
+3. Rebase, re-run the tests, and check with `git range-diff origin/<branch> <sha> HEAD` that each commit still makes its intended change.
+4. Publish with exactly this command, using the sha recorded in step 1. The hook accepts no other form, and nothing may be chained to it:
+
+   ```text
+   git push --force-with-lease=<working-branch>:<sha> origin <working-branch>
+   ```
+
+5. Report the old and new shas, so I can recover the previous version.
+
+If the push is rejected, someone else has pushed: stop and tell me. Never replace the sha with a newer one and retry. Never use a lease without a sha: a fetch updates what it compares against, so it no longer protects commits you have not seen.
 
 ## Resolving conflicts
 

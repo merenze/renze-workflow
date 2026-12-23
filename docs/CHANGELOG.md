@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.8.0 — 2026-12-23
+
+### Added
+
+- `RENZE_PROTECTED_BRANCHES`: comma-separated branch names, or prefixes ending in `*`, that the hook protects from force push in addition to `main`, `master`, `trunk`, `develop`, and `release/*`.
+
+### Changed
+
+- The agent may publish a rebase of its own working branch. The hook allows exactly `git push --force-with-lease=<branch>:<full sha> origin <branch>` for an unprotected branch, and still blocks every other force push. `renze-git` gains "Rebasing a pushed branch": when it is allowed, when to stop and ask, and what to check and report. An autonomous grant covers it.
+
+### Fixed
+
+- The hook recognizes a git command whose `-C` path is quoted and contains a space. A force push or merge written that way was not blocked.
+
 ## 1.7.0 — 2026-12-17
 
 ### Added

@@ -11,7 +11,7 @@ My personal Claude Code marketplace, holding my development workflow as skills.
 | `autonomous-development` | Default when implementing an approved plan, otherwise opt-in: run many TDD iterations without the per-iteration pause, for a granted scope; by default, implement and deliver (PR plus its automated review threads, or a push on the default branch) |
 | `retrospective` | On request: analyze past sessions and recommend plugin improvements, read only |
 
-The agent commits approved iterations locally, one commit per artifact scope. Under an autonomous grant (explicit, or from approving a plan), it commits each verified iteration without waiting for approval. A `PreToolUse` hook blocks force push, `git merge`, `gh pr merge`, and completing a PR with `az repos`. A plain push is allowed by the hook; `renze-git` decides when to push. See [Commit policy](docs/commit-policy.md).
+The agent commits approved iterations locally, one commit per artifact scope. Under an autonomous grant (explicit, or from approving a plan), it commits each verified iteration without waiting for approval. A `PreToolUse` hook blocks force push, `git merge`, `gh pr merge`, and completing a PR with `az repos`. The one force push it allows publishes a rebase of an unprotected working branch, with a lease on an exact sha. A plain push is allowed by the hook; `renze-git` decides when to push. See [Commit policy](docs/commit-policy.md).
 
 Test the hook with `node --test plugins/renze-workflow/hooks/block-human-git.test.mjs`, and the retrospective's transcript digester with `node --test plugins/renze-workflow/scripts/condense-session.test.mjs`.
 
