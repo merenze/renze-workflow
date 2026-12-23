@@ -5,10 +5,11 @@ import { fileURLToPath } from "node:url";
 
 const HOOK = fileURLToPath(new URL("./block-human-git.mjs", import.meta.url));
 
-function runHook(command) {
+function runHook(command, protectedBranches = "") {
   return spawnSync(process.execPath, [HOOK], {
     input: JSON.stringify({ tool_input: { command } }),
     encoding: "utf8",
+    env: { ...process.env, RENZE_PROTECTED_BRANCHES: protectedBranches },
   });
 }
 
@@ -77,6 +78,21 @@ for (const branch of [
     );
     assert.equal(status, 2);
     assert.match(stderr, /protected/);
+  });
+}
+
+for (const [branch, status] of [
+  ["proposal/account-isolation", 2],
+  ["staging", 2],
+  ["main", 2],
+  ["feature/x", 0],
+]) {
+  test(`with configured protected branches, a leased force push to ${branch} exits ${status}`, () => {
+    const result = runHook(
+      `git push --force-with-lease=${branch}:${SHA} origin ${branch}`,
+      "proposal/*, staging,",
+    );
+    assert.equal(result.status, status);
   });
 }
 

@@ -14,7 +14,21 @@ const HUMAN_OWNED = [
 const LEASED_PUSH =
   /^git(?: -C (?:"[^"$`]*"|'[^']*'|[\w.~:/\\-]+))? push --force-with-lease=(?!HEAD:)(?<branch>\w[\w./-]*):[0-9a-f]{40} origin \k<branch>$/;
 const LEASED_PUSH_FORM = "git push --force-with-lease=<branch>:<full sha> origin <branch>";
-const PROTECTED_BRANCHES = ["main", "master", "trunk", "develop", "release/*"];
+const PROTECTED_BRANCHES = [
+  "main",
+  "master",
+  "trunk",
+  "develop",
+  "release/*",
+  ...configuredPatterns(process.env.RENZE_PROTECTED_BRANCHES),
+];
+
+function configuredPatterns(value = "") {
+  return value
+    .split(",")
+    .map((pattern) => pattern.trim())
+    .filter(Boolean);
+}
 
 function isProtected(branch) {
   const name = branch.replace(/^(?:refs\/)?heads\//, "");
