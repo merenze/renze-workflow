@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `renze-git` gains "Pull requests": a pull request title is written as the commit header for its whole diff, unless a project-specific or workspace-specific convention overrides it.
+
 ## 1.8.0 — 2026-12-23
 
 ### Added

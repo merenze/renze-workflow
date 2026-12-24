@@ -1,6 +1,6 @@
 ---
 name: renze-git
-description: My git rules -- Conventional Commit headers, splitting a diff by artifact scope, when to push, rebasing another branch in, resolving conflicts, and revert commits. WHEN: writing or proposing a commit, staging or splitting a diff, deciding whether to push, bringing another branch in, a rebase or merge stopped on conflicts, reverting a commit. Applies in and out of a TDD loop. Takes precedence over caveman-commit.
+description: My git rules -- Conventional Commit headers, pull request titles, splitting a diff by artifact scope, when to push, rebasing another branch in, resolving conflicts, and revert commits. WHEN: writing or proposing a commit, opening or retitling a pull request, staging or splitting a diff, deciding whether to push, bringing another branch in, a rebase or merge stopped on conflicts, reverting a commit. Applies in and out of a TDD loop. Takes precedence over caveman-commit.
 ---
 
 # Renze Git
@@ -64,6 +64,14 @@ Before each push, name the reason in one line. Then push the whole stack with a 
 Suggest, never push on your own: when the oldest unpushed commit on the working branch is 24 hours old or more, offer a push as an off-machine backup. Check at the approval pause with `git log HEAD --not --remotes --format=%cI | tail -1`.
 
 Push only the branch you are working on, even when it is the default branch. Never push anything that would deploy to production unless I ask for that push. Never force push, with one exception: publishing a rebase of your own working branch, as described in Rebasing a pushed branch. The hook blocks every other form.
+
+## Pull requests
+
+### Title
+
+Write the title as the commit header for the pull request's whole diff, following the rules in Header. If the diff touches several artifacts, omit the scope.
+
+A project-specific or workspace-specific title convention takes precedence.
 
 ## Incorporating another branch
 
