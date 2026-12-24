@@ -14,7 +14,6 @@ Think of it as speculative execution: follow the path I would most likely accept
 - A grant exists when I explicitly authorize autonomous work, or when I approve a plan for you to implement.
 - Approving a plan is a grant with the default extent for that plan, unless my approval names another extent or asks for supervised work ("step by step", "pause after each iteration", "supervised"). Then the `renze-tdd` approval pause applies.
 - Approval means approval to implement the whole plan: "approved", "go ahead", "implement it", or accepting a plan in plan mode. An answer that only picks among options in a plan, or adds input to it, is not; show the revised plan (`renze-working-agreement` Plans) and its approval is.
-- Without an approved plan or an explicit authorization there is no grant, and the `renze-tdd` approval pause applies.
 - Restate the extent in one line before the first iteration, and say whether it came from plan approval. If the extent is ambiguous, ask once.
 - It covers that work only. It does not extend to the next task, a follow-up, or the rest of the session.
 - It ends when the granted work is complete, when I say stop (or "normal mode", or similar), or when I revoke it. Then the `renze-tdd` approval pause applies again.
@@ -44,7 +43,7 @@ This replaces `renze-tdd` iteration steps 8–10:
 9. Post the iteration record (below).
 10. Start the next iteration, unless a pause applies.
 
-Red, green, refactor, and verification are unchanged. An iteration that is not green and refactored is not committed.
+An iteration that is not green and refactored is not committed.
 
 ### Iteration record
 
@@ -101,7 +100,7 @@ If I send a message that is not an answer to a pause and does not end the grant,
 
 ## Pushing
 
-A grant does not change `renze-git` Pushing, except that an extent including delivery (such as the default) authorizes the pushes it needs. Otherwise push during or after a grant only for one of its reasons, such as a pipeline that must run to test the work, or the agreed plan being done. Judge whether a push is worth its pipeline run. Do not push and watch pipelines after every commit when the result tells me little.
+A grant does not change `renze-git` Pushing, except that an extent including delivery (such as the default) authorizes the pushes it needs. Otherwise push during or after a grant only for one of its reasons, such as a pipeline that must run to test the work, or the agreed plan being done.
 
 ## Correcting an earlier iteration
 

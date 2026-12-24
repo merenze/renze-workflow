@@ -6,6 +6,11 @@
 
 - `renze-git` gains "Pull requests": a pull request title is written as the commit header for its whole diff, unless a project-specific or workspace-specific convention overrides it.
 
+### Changed
+
+- `renze-architecture` says when to extract a function: when its name tells the reader something the code does not, stopping when the name would only restate the body. The volatility rule now covers only classes and modules, so it no longer argues against extracting functions.
+- Skills are shorter: hedges, slogans, and repeated instructions that gave the agent nothing to act on are gone. Repeated safety rules stay, because skills load separately.
+
 ## 1.8.0 — 2026-12-23
 
 ### Added

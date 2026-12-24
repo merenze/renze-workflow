@@ -5,8 +5,6 @@ description: My git rules -- Conventional Commit headers, pull request titles, s
 
 # Renze Git
 
-How I expect git to be used. `renze-tdd` decides *when* an iteration may be committed; this skill decides *how* every commit, push, rebase, conflict, and revert is done. Both apply to the same work.
-
 ## Precedence over other skills
 
 - These rules replace `caveman-commit`.
@@ -15,7 +13,6 @@ How I expect git to be used. `renze-tdd` decides *when* an iteration may be comm
 ## Commits
 
 - Commit a change only when it is authorized: in a TDD loop, when I approve the iteration or when an `autonomous-development` grant covers it, including the default grant from an approved plan (see `renze-tdd` Commits). Outside a loop, when I ask.
-- Only an explicit approval of this iteration counts. An answer to a different question (a plan choice, a PR split, "sure, 3") is not approval of the next slice; ask again.
 - Never merge or complete a pull request.
 - Push only under the rules in Pushing.
 

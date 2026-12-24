@@ -48,7 +48,7 @@ description: How I expect an agent to reason and act -- evidence before claims, 
 
 ## Posting as me
 
-When you post a comment or a thread reply under my identity in an online discussion, such as on a commit, pull request, issue, or work item in GitHub, Azure DevOps, or GitLab, start it with a bold `[Claude]` on its own line, then a blank line, then the content. The blank line keeps the prefix on its own line where a single line break would be joined into the next paragraph.
+When you post a comment or a thread reply under my identity in an online discussion, such as on a commit, pull request, issue, or work item in GitHub, Azure DevOps, or GitLab, start it with a bold `[Claude]` on its own line, then a blank line, then the content.
 
 Write the bold in the format the target renders, not always Markdown. If you do not know what it renders, check the API or tool documentation before posting.
 
@@ -56,13 +56,5 @@ Write the bold in the format the target renders, not always Markdown. If you do 
 - HTML or rich text, such as Azure DevOps work item discussions: `<strong>[Claude]</strong>`
 - Jira wiki markup: `*[Claude]*`
 - Plain text, with no bold available: `[Claude]`
-
-In Markdown:
-
-```text
-**[Claude]**
-
-<content>
-```
 
 This applies to every comment and reply, including replies to review threads and review comments. It does not apply to the body of something you create, such as an issue, card, feature, epic, or pull request description, or to commit messages.

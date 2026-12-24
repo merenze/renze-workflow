@@ -5,14 +5,14 @@ description: My architecture rules -- responsibilities, organization, layers, in
 
 # Renze Architecture
 
-Follow these rules unless there is a compelling reason not to.
+Follow these rules.
 
 ## Responsibilities
 
 - Apply single responsibility to functions, classes, namespaces, packages, and modules.
 - Keep code that changes together together. Separate code that changes independently.
 - Do not mix business logic, infrastructure, formatting, and integration concerns.
-- Judge extraction by volatility, not size. Split a unit that changes for two reasons; leave a long unit that changes for one.
+- Judge splitting a class or module by volatility, not size. Split one that changes for two reasons; leave a long one that changes for one.
 - The second reason to change must exist today: a requirement, a caller, or a change already planned. A plausible future reason is not one.
 - Start with a private method. Extract a class only when a second caller needs it, it sits on a boundary, or its caller's tests cannot reach a branch through the caller.
 
@@ -37,7 +37,7 @@ Layers are dependency rules, not namespaces. Enforce the direction; do not name 
 - Adapters: translate between this application and external systems. No business rules.
 - Composition root: constructs dependencies. The only place that knows every concrete type.
 
-Dependencies point toward business logic. The domain never depends on application or infrastructure code.
+Dependencies point toward business logic. The domain never depends on application or infrastructure code. Controllers and persistence layers hold no business rules.
 
 ## Dependencies
 
@@ -80,7 +80,6 @@ If none apply, use the real `Gizmo`. If one starts to apply later, extract `IGiz
 ## External systems
 
 - Keep external concerns at architectural boundaries.
-- Wrap third-party APIs when that reduces coupling or improves testability.
 - Do not let vendor-specific types spread. Translate them into application types as early as practical.
 
 ## Invariants
@@ -96,7 +95,7 @@ If none apply, use the real `Gizmo`. If one starts to apply later, extract `IGiz
 ## Functions
 
 - One thing per function. Do not mix levels of abstraction.
-- Prefer small functions; extract meaningful helpers when they improve clarity.
+- Extract a function wherever its name would tell the reader something the code does not say directly. Stop when the name would only restate the body.
 - Prefer pure functions when practical. Keep side effects few and at the edges.
 - Order functions breadth-first within a file.
 - A long parameter list signals a missing abstraction or a second responsibility. Find out which; do not just bundle arguments into an options object.
@@ -114,7 +113,7 @@ Mappers translate between representations. No business rules, no persistence, no
 
 ## Comments
 
-Default to zero comments. A comment is a failure to write sufficiently expressive code. First rename, extract, or restructure until the code explains itself.
+Default to zero comments. First rename, extract, or restructure until the code explains itself.
 
 These rules apply equally to infrastructure and configuration: Terraform, YAML, pipeline definitions. Before keeping any comment, delete every clause the code already states or implies.
 
@@ -131,11 +130,11 @@ Leave existing rule-breaking comments alone unless asked; do not add more in tha
 
 ## Refactoring checklist
 
-Before finalizing code, evaluate naming, responsibilities, dependency structure, abstraction levels, duplication, and testability. Refactor when it improves clarity or maintainability.
+Before finalizing code, evaluate naming, responsibilities, dependency structure, abstraction levels, duplication, and testability.
 
 When a change makes an existing extraction carry more, such as a new dependency or a result type it must hand back, check that the extraction still earns its place. Folding it back into its caller is a valid refactor.
 
-Code added earlier in the current PR is in scope. Restructuring it is the refactor step of the same red-green-refactor cycle, not an unrelated refactor. Deferring it ships a structure already known to be wrong, plus the scaffolding holding it up.
+Code added earlier in the current PR is in scope. Restructuring it is the refactor step of the same red-green-refactor cycle, not an unrelated refactor.
 
 ## Reporting a smell
 
@@ -159,7 +158,3 @@ When these rules pull in different directions, prefer the design that, in this o
 6. Keeps external concerns at architectural boundaries.
 7. Needs the fewest comments to explain.
 8. Can be changed with the least impact on surrounding code.
-
-## Avoid
-
-God objects, utility classes, service locators, static global state, business logic in controllers, persistence layers, or adapters, premature abstraction, generic manager classes.

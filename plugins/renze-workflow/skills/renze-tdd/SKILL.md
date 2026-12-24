@@ -35,8 +35,6 @@ Never continue automatically. Do not begin the next test, slice, refactor, or fo
 
 ## Commits
 
-`renze-git` owns commit mechanics: header format, splitting a diff by artifact scope, pushing, bringing another branch in, resolving conflicts, and revert commits. This loop owns only when a commit may be made.
-
 - When I approve an iteration, or when an autonomous grant covers it, commit its diff unless it is already committed. Otherwise do not commit before approval.
 - Only an explicit approval of this iteration counts. An answer to a different question (a plan choice, a PR split, "sure, 3") is not approval of the next slice; ask again. A grant counts only when I explicitly authorize autonomous work or approve a plan for you to implement (see `autonomous-development` The grant).
 - Never merge or complete a pull request.
@@ -75,9 +73,7 @@ Do not call an iteration, PR, or change done or ready until:
 
 Choose the next step based on the **next logical action in the application use case**. Prefer workflow-driven vertical slices, not "complete the whole component up front."
 
-- Base the next iteration on what the user or system logically needs next.
-- Implement only the behavior that step requires.
-- Do not build out a component just because it has been introduced. Defer capabilities until the workflow needs them.
+Do not build out a component just because it has been introduced. Defer capabilities until the workflow needs them.
 
 ### Backend before frontend
 
@@ -116,8 +112,6 @@ This applies to bug fixes too. A logic fix, however small, still gets a red test
 
 ## Testing
 
-- Write tests before implementation.
-- Make the failure mode explicit.
 - Run the smallest relevant test scope first, then broader scopes if needed.
 - Report results clearly. If tests cannot run, say so and state what must be run.
 
@@ -125,7 +119,6 @@ This applies to bug fixes too. A logic fix, however small, still gets a red test
 
 - Start by stating the current workflow step.
 - State the phase: test writing, implementation, refactor, or approval pause.
-- Keep summaries concise but complete.
 
 ## Approval pause format
 
@@ -142,9 +135,7 @@ Proposed commits:
 Awaiting approval to commit and continue.
 ```
 
-Write each proposed commit header as `renze-git` Header requires, and list under it the files, or the hunks of a split file, that the commit holds.
-
-Derive the headers from the actual uncommitted diff at the pause, not from the session's topic. If the diff contains a breaking change, say so in the summary and name the contract it breaks. Never call a change breaking without naming that contract.
+Write the proposed commits as `renze-git` Header requires. If the diff contains a breaking change, say so in the summary and name the contract it breaks. Never call a change breaking without naming that contract.
 
 ## Priority order
 
