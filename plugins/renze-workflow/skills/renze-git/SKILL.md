@@ -64,18 +64,16 @@ Push only the branch you are working on, even when it is the default branch. Nev
 
 ## Pull requests
 
+- Open a pull request only into a branch of the same repository: its default branch, a feature branch, or a CI branch.
+- Never open a pull request from a fork into the upstream repository under autonomous development, even when upstream has invited one.
+- For a fork-to-upstream pull request, prepare the branch, the diff, and the pull request body, then stop and hand it to me.
+- Open a fork-to-upstream pull request only when I explicitly authorize that pull request. A standing `autonomous-development` grant does not cover it.
+
 ### Title
 
 Write the title as the commit header for the pull request's whole diff, following the rules in Header. If the diff touches several artifacts, omit the scope.
 
 A project-specific or workspace-specific title convention takes precedence.
-
-## Pull requests
-
-- Open a pull request only into a branch of the same repository: its default branch, a feature branch, or a CI branch.
-- Never open a pull request from a fork into the upstream repository under autonomous development, even when upstream has invited one.
-- Prepare the branch, the diff, and the pull request body, then stop and hand it to me.
-- Open a fork-to-upstream pull request only when I explicitly authorize that pull request. A standing `autonomous-development` grant does not cover it.
 
 ## Incorporating another branch
 
