@@ -4,6 +4,7 @@
 
 ### Added
 
+- `retrospective` collects corrections from feedback on plans and from review comments the agent read on commits and pull requests, not only from the conversation. It says how to find each, whose words they are, and when they count as one correction. It may fetch a truncated review thread from its host, read only.
 - `condense-session.mjs` prints the plan line that an `On the plan:` comment refers to, as `PLAN NOTE (harness-written)`.
 
 ## 1.10.0 — 2026-12-23

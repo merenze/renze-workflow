@@ -27,19 +27,21 @@ This is read only. Write no files, notes, indexes, or metadata. The report lives
 - Discover: `node <skill base directory>/../../scripts/condense-session.mjs <file> --meta` prints session id, time range, cwd, branch, skills loaded, and counts.
 - Digest: `node <skill base directory>/../../scripts/condense-session.mjs <file> [--max-result <n>]` prints one line per event as `[uuid] ...`, with tool output truncated. Errors are kept whole.
 - Applicable instructions: `SKILL LOADED <name>@<hash>` marks the exact skill text in effect. Match the hash against this repository's history when it matters. Without a skill load, use the plugin commit at or before the session time and label it approximate. Skills load from the local clone, so uncommitted edits are possible.
+- Plan corrections take three forms. An `On the plan:` message is my comment on one plan line, quoted in the `PLAN NOTE` line after it. An `ERROR` answering `TOOL ExitPlanMode` holds my reason for rejecting the plan. An ordinary message can also ask for a plan change.
+- Review comments on commits and pull requests (GitHub, Azure DevOps, or another host) appear as the `RESULT` of the command or tool that read them, often in a subagent transcript, and are usually truncated. Rerun the digest on that file with a larger `--max-result`. If the text is still incomplete, fetch that thread from the host with read-only requests. If you cannot, record the gap.
 - `SUMMARY (agent-written)` lines and subagent reports are agent interpretations, not my words.
 - Supplementary: the repository's `git log` and diffs, `Decision:` lines in commit bodies, `revert(` commits, and this plugin's history and CHANGELOG. If a repository is missing, record the gap and move on.
 
 ## Method
 
 1. Inventory: list the sessions in scope with date, repository, mode (supervised, or autonomous when `autonomous-development` was loaded), size, and compactions.
-2. Analyze: dispatch one subagent per session, batching small ones. Give each the digest command, the current skill files, the Observe list, the Evidence rules, and the Privacy rules. Each returns observations only. Each observation carries: session id, uuid, a 2-line excerpt or less, author (mine or the agent's), explicit or inferred, and the applicable instruction.
+2. Analyze: dispatch one subagent per session, batching small ones. Give each the digest command, the Data section, the current skill files, the Observe list, the Evidence rules, and the Privacy rules. Each returns observations only. Each observation carries: session id, uuid, a 2-line excerpt or less, author (me, the agent, another reviewer, or a bot), channel (conversation, plan, or review comment), explicit or inferred, and the applicable instruction.
 3. Synthesize: deduplicate. Look for the underlying principle, not surface similarity. Search the digests for counterexamples. Map each finding to plugin history.
 4. Validate: before recommending a consequential change, reread the cited lines yourself.
 
 ### Observe
 
-- Corrections: implementation, architecture, plan, facts, investigative approach.
+- Corrections: implementation, architecture, plan, facts, investigative approach. Collect them from every channel: the conversation, feedback on plans, and review comments the agent read on commits or pull requests.
 - Methodology or instruction violations.
 - Explicit acceptances.
 - Approval pauses that drew no substantive feedback.
@@ -60,6 +62,7 @@ Distinguish:
 - Recurring patterns from isolated incidents.
 - Settled decisions from exploration.
 - My words from agent interpretation.
+- My review comments from other people's, a bot's, and the agent's. Go by the comment's author, but a comment under my account that starts with `[Claude]` is the agent's.
 - Explicit acceptance from silence.
 - Independent sessions from one issue discussed repeatedly.
 
@@ -67,6 +70,9 @@ Then:
 
 - Search for counterexamples before generalizing. Account for context, exceptions, preferences that changed over time, and competing principles.
 - One correction rarely justifies a rule. One explicit general statement from me can.
+- A review comment from someone else is evidence of a defect, not of my preference, unless I endorse it.
+- Judge plan feedback by its substance, not its form. Pushback phrased as a question, or a requirement the plan missed, is a correction. A neutral question, an approval, or a new idea is not, even when it arrives as a rejection.
+- A review comment read in several sessions, or also raised in conversation, is one correction.
 - Approved work was acceptable in its context. It is not proof of my preferred way. Silence is not approval.
 - Earlier retrospective conclusions are context, never corroboration of the same interactions.
 - Give counts only with a real denominator. Invent no statistics, and set no thresholds.
@@ -160,5 +166,5 @@ Then stop. I approve, reject, revise, or defer each recommendation. Do not plan 
 - Sessions may contain proprietary code, credentials, and confidential data. Quote only the minimum a finding needs.
 - Never reproduce secrets.
 - Refer to evidence by session id and uuid.
-- Send nothing to external services.
+- Send nothing to external services, except the read-only requests that fetch a review thread. Never post, reply, react, or resolve.
 - Never write project-specific details into plugin text.
