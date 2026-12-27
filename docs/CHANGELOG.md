@@ -6,6 +6,7 @@
 
 - `retrospective` collects corrections from feedback on plans and from review comments the agent read on commits and pull requests, not only from the conversation. It says how to find each, whose words they are, and when they count as one correction. It may fetch a truncated review thread from its host, read only.
 - `retrospective` counts a clarifying question as a correction when it led to a different plan or implementation that I approved.
+- `renze-working-agreement` says a clarifying question is not an instruction to change anything: answer it, and propose any change it suggests.
 - `condense-session.mjs` prints the plan line that an `On the plan:` comment refers to, as `PLAN NOTE (harness-written)`.
 
 ## 1.10.0 — 2026-12-23

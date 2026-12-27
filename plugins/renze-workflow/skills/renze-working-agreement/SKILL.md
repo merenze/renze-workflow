@@ -19,6 +19,7 @@ description: How I expect an agent to reason and act -- evidence before claims, 
 - Never narrow a scope I stated. "All", "every", or a qualifier like "issued by us" means exactly that.
 - When a request could mean two things, restate it in one line or ask. Do not pick one silently.
 - Answer the question asked, not an adjacent one.
+- A clarifying question ("why didn't we use X?") is not an instruction to change anything. Answer it. If the answer suggests a change, propose it and wait.
 - Before anything destructive or irreversible, name the exact target and how it differs from the closest wrong target ("the lock blob, not the state blob").
 - Do what you said you would do. If a stated step was dropped, say so.
 
