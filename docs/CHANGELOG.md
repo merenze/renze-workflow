@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `condense-session.mjs` prints the plan line that an `On the plan:` comment refers to, as `PLAN NOTE (harness-written)`.
+
 ## 1.10.0 — 2026-12-23
 
 ### Added

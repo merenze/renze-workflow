@@ -6,6 +6,9 @@ import { createInterface } from "node:readline";
 
 const ROLES = { user: "USER", assistant: "ASSISTANT" };
 
+// Its notes quote the plan line that an "On the plan:" message comments on.
+const PLAN_PLUGIN = "cc-plugin-plan";
+
 const flag = process.argv.indexOf("--max-result");
 const MAX_RESULT = flag > 0 ? Number(process.argv[flag + 1]) : 300;
 
@@ -43,8 +46,14 @@ function roleOf(record) {
   return role && record.isSidechain ? `SIDECHAIN ${role}` : role;
 }
 
+function planNotes(record) {
+  const { type, plugin, content } = record.attachment ?? {};
+  return type === "plugin_note" && plugin === PLAN_PLUGIN ? content : [];
+}
+
 function linesFor(record) {
   if (record.subtype === "compact_boundary") return [`[${record.uuid}] --- COMPACTED ---`];
+  if (record.type === "attachment") return planNotes(record).map((note) => `[${record.uuid}] PLAN NOTE (harness-written): ${note}`);
   const role = roleOf(record);
   if (!role || !record.message) return [];
   const content = record.message.content;

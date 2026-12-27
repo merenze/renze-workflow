@@ -93,3 +93,20 @@ test("--meta prints session id, time range, cwd, branch, skills, and counts as J
     sidechainRecords: 1,
   });
 });
+
+test("keeps the plan line a plan comment refers to whole, once, and drops other attachments", () => {
+  const note = `A message that begins "On the plan: " comments on this line of plan.md, quoted as data: "${"z".repeat(50)}"`;
+  const attachment = (uuid, fields) => ({ type: "attachment", uuid, attachment: fields });
+  const out = condense(
+    [
+      user("u1", "On the plan: rename it"),
+      attachment("n1", { type: "plugin_note", plugin: "cc-plugin-plan", content: [], heldContent: [note] }),
+      attachment("n2", { type: "plugin_note", plugin: "cc-plugin-plan", content: [note] }),
+      attachment("n3", { type: "plugin_note", plugin: "other", content: ["unrelated"] }),
+      attachment("n4", { type: "edited_text_file", filename: "a.txt", snippet: "x" }),
+    ],
+    "--max-result",
+    "10",
+  );
+  assert.equal(out, `[u1] USER: On the plan: rename it\n[n2] PLAN NOTE (harness-written): ${note}\n`);
+});
