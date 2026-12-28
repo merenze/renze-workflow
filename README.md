@@ -13,7 +13,9 @@ My personal Claude Code marketplace, holding my development workflow as skills.
 
 The agent commits approved iterations locally, one commit per artifact scope. Under an autonomous grant (explicit, or from approving a plan), it commits each verified iteration without waiting for approval. A `PreToolUse` hook blocks force push, a `git merge` into a protected branch, `gh pr merge`, and completing a PR with `az repos`. The one force push it allows publishes a rebase of an unprotected working branch, with a lease on an exact sha. A plain push is allowed by the hook; `renze-git` decides when to push. See [Commit policy](docs/commit-policy.md).
 
-Test the hook with `node --test plugins/renze-workflow/hooks/block-human-git.test.mjs`, and the retrospective's transcript digester with `node --test plugins/renze-workflow/scripts/condense-session.test.mjs`.
+A second `PreToolUse` hook keeps writing in US English: it blocks a `Write`, `Edit`, or `NotebookEdit` whose new text carries a British spelling, such as `licence` for `license`, and names the American form to use. For a proper noun or third-party name spelled that way, set `RENZE_ALLOW_BRITISH_SPELLING=1` for the call. The rule it enforces lives in the `renze-working-agreement` skill.
+
+Test the hooks with `node --test plugins/renze-workflow/hooks/block-human-git.test.mjs` and `node --test plugins/renze-workflow/hooks/require-american-spelling.test.mjs`, and the retrospective's transcript digester with `node --test plugins/renze-workflow/scripts/condense-session.test.mjs`.
 
 ## Install
 
