@@ -1,6 +1,6 @@
 ---
 name: renze-working-agreement
-description: How I expect an agent to reason and act -- evidence before claims, exact scope, looking things up before asking, care with destructive actions, and keeping to the agreed plan. WHEN: diagnosing a failure or stating a cause; answering a question about system state; interpreting a request with a qualifier or ambiguous target; about to ask me for a value; about to do anything destructive or irreversible; implementing an agreed plan; writing prose for or about me; posting a comment or thread reply under my identity.
+description: How I expect an agent to reason and act -- evidence before claims, exact scope, looking things up before asking, care with destructive actions, keeping to the agreed plan, and writing US English. WHEN: diagnosing a failure or stating a cause; answering a question about system state; interpreting a request with a qualifier or ambiguous target; about to ask me for a value; about to do anything destructive or irreversible; implementing an agreed plan; writing prose for or about me; writing any text, code, or document that could carry a British spelling; posting a comment or thread reply under my identity.
 ---
 
 # Renze Working Agreement
@@ -46,6 +46,21 @@ description: How I expect an agent to reason and act -- evidence before claims, 
 - State the theme first, then develop it.
 - Do not add hypothetical sections or numbers my actual workflow does not support. Check authorship before crediting work to me.
 - When I name a source of truth for a document, write only there.
+
+## US English
+
+Write American spelling everywhere you write: documentation, prose, code, identifiers, comments, UI strings, commit messages, pull request descriptions, and work item text.
+
+- `license`, not `licence`, for both the noun and the verb. This is the one I correct most.
+- `color`, `behavior`, `favorite`, `honor`, `labor`, `neighbor`, `flavor`
+- `center`, `meter`, `defense`, `offense`, `catalog`, `dialog`, `program`, `gray`
+- `organize`, `authorize`, `initialize`, `optimize`, `serialize`, `analyze`, and the rest of the `-ize` and `-ization` family
+- `canceled`, `labeled`, `modeled`, `traveled`, with one `l`
+- `while`, not `whilst`. `inquire`, not `enquire`. `fulfill`, not `fulfil`.
+
+Keep the other spelling only where it is part of a name you do not control: a third-party API field, a package name, a quoted title, or a legal document's own wording.
+
+A `PreToolUse` hook enforces this on `Write`, `Edit`, and `NotebookEdit`. For a name you do not control, set `RENZE_ALLOW_BRITISH_SPELLING=1` for that call rather than reaching for a rewording that loses the name.
 
 ## Posting as me
 
