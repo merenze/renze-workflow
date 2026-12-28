@@ -46,6 +46,7 @@ description: How I expect an agent to reason and act -- evidence before claims, 
 - State the theme first, then develop it.
 - Do not add hypothetical sections or numbers my actual workflow does not support. Check authorship before crediting work to me.
 - When I name a source of truth for a document, write only there.
+- When the text will be read by an agent as instructions, follow `renze-prose`, and report the edits you made to my wording.
 
 ## US English
 
