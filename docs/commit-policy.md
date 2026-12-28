@@ -10,7 +10,21 @@ The rules live in the `renze-git` skill. `renze-tdd` decides when an iteration m
 
 ## Hook
 
-`plugins/renze-workflow/hooks/block-human-git.mjs` runs as a `PreToolUse` hook. It blocks force push (`-f`, `--force`, `--force-with-lease`, `+refspec`), `git merge`, `gh pr merge`, and completing a PR with `az repos`. It allows `git commit` and a plain `git push`.
+`plugins/renze-workflow/hooks/block-human-git.mjs` runs as a `PreToolUse` hook. It blocks force push (`-f`, `--force`, `--force-with-lease`, `+refspec`), a `git merge` into a protected branch, `gh pr merge`, and completing a PR with `az repos`. It allows `git commit` and a plain `git push`.
+
+### Merges
+
+A merge lands on whichever branch is checked out, and the command text does not name it, so the hook reads the current branch of the repository the merge would run in — the `-C <path>` directory when the command gives one, otherwise the tool's working directory.
+
+A merge into a protected branch belongs to me. A merge into any other branch, such as a QA or development branch, is ordinary agent work and is allowed.
+
+The hook blocks the merge rather than guessing when it cannot establish the landing branch:
+
+- the repository is on a detached `HEAD`
+- no working directory reached the hook
+- the command changes directory first (`cd`, `pushd`, `Set-Location`), which would make the working directory the wrong thing to read
+
+`gh pr merge` and completing a PR with `az repos` stay blocked outright. Their target branch lives in the pull request, not in the command, so the hook cannot tell a QA pull request from one into a default branch.
 
 It allows one form of force push, for publishing a rebase of the agent's own working branch:
 
@@ -20,7 +34,7 @@ git [-C <path>] push --force-with-lease=<branch>:<full sha> origin <branch>
 
 That must be the whole command. The sha is the remote commit being replaced; a lease without one compares against the remote-tracking ref, which any fetch updates, so it can overwrite commits nobody has seen.
 
-This form is still blocked for `main`, `master`, `trunk`, `develop`, and `release/*`. To protect more branches, set `RENZE_PROTECTED_BRANCHES` to comma-separated names, or prefixes ending in `*`, for example in the `env` of a project's `.claude/settings.json`:
+This form is still blocked for the protected branches: `main`, `master`, `trunk`, `develop`, and `release/*`. The same list decides which merges are blocked. To protect more branches, set `RENZE_PROTECTED_BRANCHES` to comma-separated names, or prefixes ending in `*`, for example in the `env` of a project's `.claude/settings.json`:
 
 ```json
 { "env": { "RENZE_PROTECTED_BRANCHES": "proposal/*,staging" } }

@@ -1,17 +1,44 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HOOK = fileURLToPath(new URL("./block-human-git.mjs", import.meta.url));
 
-function runHook(command, protectedBranches = "") {
+function runHook(command, protectedBranches = "", cwd = undefined) {
   return spawnSync(process.execPath, [HOOK], {
-    input: JSON.stringify({ tool_input: { command } }),
+    input: JSON.stringify({ tool_input: { command }, cwd }),
     encoding: "utf8",
     env: { ...process.env, RENZE_PROTECTED_BRANCHES: protectedBranches },
   });
 }
+
+const repos = [];
+
+function repoOnBranch(branch) {
+  const dir = mkdtempSync(join(tmpdir(), "block-human-git-"));
+  repos.push(dir);
+  const git = (...args) => spawnSync("git", ["-C", dir, ...args], { encoding: "utf8" });
+  git("init", "--quiet");
+  git("config", "user.email", "test@example.com");
+  git("config", "user.name", "Test");
+  git("commit", "--quiet", "--allow-empty", "-m", "root");
+  git("checkout", "--quiet", "-B", branch);
+  return dir;
+}
+
+function detachedRepo() {
+  const dir = repoOnBranch("main");
+  spawnSync("git", ["-C", dir, "checkout", "--quiet", "--detach", "HEAD"], { encoding: "utf8" });
+  return dir;
+}
+
+test.after(() => {
+  for (const dir of repos) rmSync(dir, { recursive: true, force: true });
+});
 
 test("allows git commit", () => {
   assert.equal(runHook('git commit -m "feat(api): add thing"').status, 0);
@@ -96,8 +123,43 @@ for (const [branch, status] of [
   });
 }
 
-test("blocks git merge", () => {
-  assert.equal(runHook("git merge feature").status, 2);
+for (const branch of ["main", "master", "trunk", "develop", "release/1.0"]) {
+  test(`blocks a merge into protected branch ${branch}`, () => {
+    const { status, stderr } = runHook("git merge feature/x", "", repoOnBranch(branch));
+    assert.equal(status, 2);
+    assert.match(stderr, /protected/);
+  });
+}
+
+for (const branch of ["qa", "feature/x", "staging"]) {
+  test(`allows a merge into unprotected branch ${branch}`, () => {
+    assert.equal(runHook("git merge feature/x", "", repoOnBranch(branch)).status, 0);
+  });
+}
+
+test("blocks a merge into a branch made protected by configuration", () => {
+  assert.equal(runHook("git merge feature/x", "qa", repoOnBranch("qa")).status, 2);
+});
+
+test("reads the merge target from an explicit -C directory", () => {
+  const protectedRepo = repoOnBranch("main");
+  const { status } = runHook(`git -C "${protectedRepo}" merge feature/x`, "", repoOnBranch("qa"));
+  assert.equal(status, 2);
+});
+
+test("blocks a merge when the current branch cannot be determined", () => {
+  const { status, stderr } = runHook("git merge feature/x", "", detachedRepo());
+  assert.equal(status, 2);
+  assert.match(stderr, /could not be determined/i);
+});
+
+test("blocks a merge when no working directory is supplied", () => {
+  assert.equal(runHook("git merge feature/x").status, 2);
+});
+
+test("blocks a merge chained after a cd", () => {
+  const { status } = runHook("cd ../other && git merge feature/x", "", repoOnBranch("qa"));
+  assert.equal(status, 2);
 });
 
 test("blocks gh pr merge", () => {
