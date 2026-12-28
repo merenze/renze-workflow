@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.14.0 — 2026-12-28
+
+### Added
+
+- `renze-prose` says how to write prose an agent reads as instructions, in any repository: imperative and addressed to the agent, no hedging words, exceptions named, one rule per sentence, concrete paths and commands, and no fat. It also says to report the edits made to my wording, with the reason for each, and to restore my wording exactly when I ask.
+
+## 1.13.0 — 2026-12-28
+
+### Added
+
+- A `PreToolUse` hook on `Write`, `Edit`, and `NotebookEdit` blocks new text, or a new file path, that carries a British spelling, and names the American form to use. It reads only the text an edit introduces, so correcting a British spelling is never blocked by the word being removed. `RENZE_ALLOW_BRITISH_SPELLING=1` allows a proper noun or third-party name spelled that way.
+- `renze-working-agreement` gains "US English", listing the words that come up, with `license` first.
+
+## 1.12.0 — 2026-12-28
+
+### Changed
+
+- The merge block applies only to a merge that lands on a protected branch. The hook reads the current branch of the `-C` directory when the command gives one, otherwise of the tool's working directory, and blocks rather than guesses when that branch cannot be read: a detached `HEAD`, no working directory, or a directory change in the command. A merge into a QA or development branch is allowed. Completing a pull request from the GitHub or Azure CLI stays blocked outright, because its target branch lives in the pull request, not in the command.
+
 ## 1.11.0 — 2026-12-26
 
 ### Added
