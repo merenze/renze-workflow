@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.15.0 — 2026-12-29
+
+### Added
+
+- `concurrent-development` says how to run several streams of my work at once over a coherent issue set: the partition is the repository and never two agents in one, the batch is at most one ready issue per repository, order comes from whatever the tracker records as a dependency, and the cadence is present one plan, wait for approval, dispatch, write the next plan while it runs. It says to separate the need an issue states from the design it prescribes, and to brief every subagent that it owns one repository, never merges, and never force-pushes.
+- `concurrent-development` chooses between a disposable plan per issue and a durable procedure per work type by whether the set repeats one piece of work across many targets, and says to correct a procedure in place rather than leave the old way standing beside the new one.
+- `concurrent-development` puts the workspace's context in three tiers -- standing, volatile, and decided -- each with one owner, with a fact written in exactly one of them, context retired when its work merges, and a context change committed and pushed in the same turn when the workspace carries no build.
+- `concurrent-development` keeps a ledger of failures that recurred, and says to fix each at the highest tier it reaches: a default, then a gate, then prose. Drawn from one program's record of which written rules held and which did not; the escalation rule itself has not yet been exercised by a recurrence.
+
 ## 1.14.0 — 2026-12-28
 
 ### Added
