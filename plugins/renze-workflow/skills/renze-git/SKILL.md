@@ -75,6 +75,19 @@ Write the title as the commit header for the pull request's whole diff, followin
 
 A project-specific or workspace-specific title convention takes precedence.
 
+### Body
+
+End every pull request body you compose with this trailer, on its own line after a blank line:
+
+```
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+```
+
+It is a transparency requirement, not a formatting preference: a reader of the pull request has to
+be able to tell that its body was written by an agent. It applies to every pull request you open,
+including one you open as a subagent working from a handed-off plan, and it is not waived by a
+convention about commit message attribution.
+
 ## Incorporating another branch
 
 To bring another branch into the working branch, rebase; never merge. The usual case is resolving conflicts with the branch it will merge into, such as the default branch or a feature branch.
